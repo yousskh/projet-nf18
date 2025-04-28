@@ -24,9 +24,8 @@ Plateforme_applicable(#id:string, desc:string, language_prog:string)
 Domaine_attaque(#type:string)
 Mitigation_potentiel(#id:string, desc:string OPTIONAL)
 
-Scenario_attaque_model(#id:string, desc:string OPTIONAL, idCWE=>CWE(id), idCAPEC=>CAPEC(id))
-Scenario_attaque_reel(#id:string, desc:string OPTIONAL, proba_de_real:Niv, severite:Niv, statut:bool, idScenario_attaque_model=>Scenario_attaque_model(id), idDomaine_attaque=>Domaine_attaque(id))
-
+Scenario_attaque_model(#id:string, desc:string OPTIONAL, idCWE=>CWE(id), idCAPEC=>CAPEC(id)) avec Projection(Scenario_attaque_model,idCWE) in Projection(CWE,id) and Projection(Scenario_attaque_model,idCAPEC) in Projection(CAPEC,id)
+Scenario_attaque_reel(#id:string, desc:string OPTIONAL, proba_de_real:Niv, severite:Niv, statut:bool, idScenario_attaque_model=>Scenario_attaque_model(id), idCVE=>CVE(id), idCAPEC=>CAPEC(id)) avec Projection(Scenario_attaque_reel,idCVE) in Projection(CVE,id) and Projection(Scenario_attaque_reel,idCAPEC) in Projection(CAPEC,id)
 
 
 Classes d'associations:
@@ -41,6 +40,6 @@ TypeRelation(#idCWE1=>CWE(id),#idCWE2=>CWE(id),rel_entre_CWE:Relation)
 CAPEC_CVE(#idCAPEC=>CAPEC(id),#idCVE=>CVE(id))
 CAPEC_CWE(#idCAPEC=>CAPEC(id),#idCWE=>CWE(id))
 
-Scenario_attaque_reel_Mitigation_potentiel(#idScenario_attaque_reel=>Scenario_attaque_reel(id),#idMitigation_potentiel=>Mitigation_potentiel(id))
-
+Scenario_attaque_reel_Mitigation_potentiel(#idS_a_r=>Scenario_attaque_reel(id), #idM_p=>Mitigation_potentiel(id))
+Scenario_attaque_reel_Domaine_Attaque(#idS_a_r=>Scenario_attaque_reel(id), #idDomaine_attaque=>Domaine_attaque(type)) avec 1<= COUNT(Restriction(Scenario_attaque_reel_Domaine_Attaque, idS_a_r = unid)) <= 6 et Projection(Restriction(Scenario_attaque_reel,id = unid),id) in Projection(Scenario_attaque_reel,id)
 
