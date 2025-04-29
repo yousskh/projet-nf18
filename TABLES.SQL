@@ -7,7 +7,7 @@ CREATE TYPE statue_enum     AS ENUM ('Non disponible',
                                      'Correctif publié');
 CREATE TYPE relation_enum   AS ENUM ('PeerOf','MemberOf','ParentOf',
                                      'CanFollow','CanPreceede','ChildOf','CanAlsoBe');
-CREATE TYPE porte_enum      AS ENUM ('Courte','Longue');
+CREATE TYPE portee_enum      AS ENUM ('Courte','Longue');
 
 /* MENACES (héritage par classe fille) */
 CREATE TABLE cwe (
@@ -45,7 +45,7 @@ CREATE TABLE dispositif_iot (
     conso     FLOAT NOT NULL CHECK (conso > 0)
 );
 
-/* Protocole_de_com : héritage par classe mère (porte = discriminant) */
+/* Protocole_de_com : héritage par classe mère (portee = discriminant) */
 CREATE TABLE protocole_de_com (
     id             VARCHAR(100) NOT NULL,
     version        VARCHAR(100) NOT NULL,
@@ -53,7 +53,7 @@ CREATE TABLE protocole_de_com (
     debit          FLOAT NOT NULL CHECK (debit          > 0),
     freq           FLOAT NOT NULL CHECK (freq           > 0),
     bande_passante FLOAT NOT NULL CHECK (bande_passante > 0),
-    porte          porte_enum NOT NULL,
+    portee          portee_enum NOT NULL,
     PRIMARY KEY (id, version)
 );
 
