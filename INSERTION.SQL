@@ -24,7 +24,7 @@ VALUES
 ('Temp-IoT-002', 'Capteur Temp-IoT-002', 'TechSensors Inc', 64, 8, 0.5),
 ('Cam-IoT-003', 'Caméra IoT de sécurité Cam-IoT-002', 'SecureVision Ltd', 256, 48, 1.2);
 
-INSERT INTO protocole_de_com (id, version, type_chiffre, debit, freq, bande_passante, porte)
+INSERT INTO protocole_de_com (id, version, type_chiffre, debit, freq, bande_passante, portee)
 VALUES 
 ('BLE', '5.2', 'AES-128', 1, 2400, 2, 'Courte');
 
