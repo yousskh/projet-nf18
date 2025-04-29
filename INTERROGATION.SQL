@@ -15,16 +15,13 @@ LIMIT 10;
 /* protocole courte portée IoT associé au plus grand nombre de modèles de scénarios d'attaque */
 SELECT *, MAX(protocoles.num)
 FROM (
-    SELECT nom, COUNT(*) AS num
-    FROM protocole_de_com
-    INNER JOIN protocole_de_com_cve
-    ON protocole_de_com_cve.id_protocole = protocole_de_com.id
-    INNER JOIN cve
-    ON cve.id = protocole_de_com_cve.id_cve
-    INNER JOIN cwe
-    ON cve.id_cwe = cwe.id
-    WHERE portee = 'Courte'
-    GROUP BY nom 
+    SELECT protocole_de_com.id, COUNT(*) AS num
+    FROM protocole_de_com, protocole_de_com_cve, cve, cwe
+    WHERE protocole_de_com.portee = 'Courte'
+    AND protocole_de_com_cve.id_protocole = protocole_de_com.id
+    AND cve.id = protocole_de_com_cve.id_cve
+    AND cve.id_cwe = cwe.id
+    GROUP BY protocole_de_com.id 
 ) protocoles
 
 
