@@ -11,6 +11,7 @@ Niv:enum{Faible, Moyen, Elevé}
 Competence:enum{Débutant, Intermédiaire, Avancé}
 Statue:enum{Non disponible, En cours d'investigation, Atténuation disponible, Correctif publié}
 Relation:enum{PeerOf, MemberOf, ParentOf, CanFollow, CanPreceede, ChildOf, CanAlsoBe}
+Domaine:enum{Logiciel, Materiel, Communication, Chaine d'alimentation, Ingenierie sociale, Securite physique}
 
 Classes:
 CWE(#id:string, desc:string OPTIONAL, nom:string)
@@ -21,7 +22,7 @@ Dispositif_IOT(#id:string, nom:string, fabricant:string, ram:int, cpu:int, conso
 Protocole_de_com(#id:string, #version:string, type_chiffre:string, debit:float, freq:float, bande_passante:float, porte:enum{Courte,Longue}) AVEC (debit>0 and freq>0 and bande_passante>0)
 
 Plateforme_applicable(#id:string, desc:string, language_prog:string)
-Domaine_attaque(#type:string)
+Domaine_attaque(#type:Domaine)
 Mitigation_potentiel(#id:string, desc:string OPTIONAL)
 
 Scenario_attaque_model(#id:string, desc:string OPTIONAL, idCWE=>CWE(id), idCAPEC=>CAPEC(id)) avec Projection(Scenario_attaque_model,idCWE) in Projection(CWE,id) and Projection(Scenario_attaque_model,idCAPEC) in Projection(CAPEC,id)
@@ -41,5 +42,5 @@ CAPEC_CVE(#idCAPEC=>CAPEC(id),#idCVE=>CVE(id))
 CAPEC_CWE(#idCAPEC=>CAPEC(id),#idCWE=>CWE(id))
 
 Scenario_attaque_reel_Mitigation_potentiel(#idS_a_r=>Scenario_attaque_reel(id), #idM_p=>Mitigation_potentiel(id))
-/*Scenario_attaque_reel_Domaine_Attaque(#idS_a_r=>Scenario_attaque_reel(id), #idDomaine_attaque=>Domaine_attaque(type)) avec 1<= COUNT(Restriction(Scenario_attaque_reel_Domaine_Attaque, idS_a_r = unid)) <= 6 et Projection(Restriction(Scenario_attaque_reel,id = unid),id) in Projection(Scenario_attaque_reel,id)*/
+Scenario_attaque_reel_Domaine_Attaque(#idS_a_r=>Scenario_attaque_reel(id), #idDomaine_attaque=>Domaine_attaque(type))
 
