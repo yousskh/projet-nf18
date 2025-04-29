@@ -78,7 +78,7 @@ CREATE TABLE scenario_attaque_model (
     id          VARCHAR(100) PRIMARY KEY,
     description TEXT,
     id_cwe      VARCHAR(100) NOT NULL REFERENCES cwe(id),
-    id_capec    VARCHAR(100) NOT NULL REFERENCES capec(id)
+    id_capec    VARCHAR(100) NOT NULL REFERENCES capec(id),
 );
 
 CREATE TABLE scenario_attaque_reel (
@@ -153,3 +153,6 @@ CREATE TABLE scenario_attaque_reel_domaine_attaque (
     id_domaine_attaque VARCHAR(100) NOT NULL REFERENCES domaine_attaque(type),
     PRIMARY KEY (id_s_a_r, id_domaine_attaque)
 );
+/*SELECT COUNT(*) FROM scenario_attaque_reel_domaine_attaque GROUP BY id_s_a_r HAVING COUNT(*) <= 6*/
+/*Nous utiliserons cette requête en pyhton pour gérer la contrainte de cardinalité)*/
+
