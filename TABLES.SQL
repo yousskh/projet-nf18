@@ -21,7 +21,7 @@ CREATE TABLE cve (
     description        TEXT,
     date_publi         DATE NOT NULL,
     niveau_de_severite niv_enum   NOT NULL,
-    cvss               INTEGER    NOT NULL CHECK (cvss > 0 AND cvss < 10),
+    cvss               FLOAT    NOT NULL CHECK (cvss > 0 AND cvss < 10),
     statut_mitigation  statue_enum NOT NULL,
     ref_ext            TEXT NOT NULL,
     id_cwe             VARCHAR(100) NOT NULL REFERENCES cwe(id)
@@ -42,7 +42,7 @@ CREATE TABLE dispositif_iot (
     fabricant VARCHAR(100) NOT NULL,
     ram       INTEGER NOT NULL CHECK (ram  > 0),
     cpu       INTEGER NOT NULL CHECK (cpu  > 0),
-    conso     INTEGER NOT NULL CHECK (conso > 0)
+    conso     FLOAT NOT NULL CHECK (conso > 0)
 );
 
 /* Protocole_de_com : héritage par classe mère (porte = discriminant) */
@@ -50,9 +50,9 @@ CREATE TABLE protocole_de_com (
     id             VARCHAR(100) NOT NULL,
     version        VARCHAR(100) NOT NULL,
     type_chiffre   VARCHAR(100) NOT NULL,
-    debit          INTEGER NOT NULL CHECK (debit          > 0),
-    freq           INTEGER NOT NULL CHECK (freq           > 0),
-    bande_passante INTEGER NOT NULL CHECK (bande_passante > 0),
+    debit          FLOAT NOT NULL CHECK (debit          > 0),
+    freq           FLOAT NOT NULL CHECK (freq           > 0),
+    bande_passante FLOAT NOT NULL CHECK (bande_passante > 0),
     porte          porte_enum NOT NULL,
     PRIMARY KEY (id, version)
 );
