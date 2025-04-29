@@ -8,6 +8,7 @@ CREATE TYPE statue_enum     AS ENUM ('Non disponible',
 CREATE TYPE relation_enum   AS ENUM ('PeerOf','MemberOf','ParentOf',
                                      'CanFollow','CanPreceede','ChildOf','CanAlsoBe');
 CREATE TYPE portee_enum      AS ENUM ('Courte','Longue');
+CREATE TYPE domaine_enum      AS ENUM ('Logiciel', 'Materiel', 'Communication', 'Chaine dalimentation', 'Ingenierie sociale', 'Securite physique');
 
 /* MENACES (héritage par classe fille) */
 CREATE TABLE cwe (
@@ -65,7 +66,7 @@ CREATE TABLE plateforme_applicable (
 );
 
 CREATE TABLE domaine_attaque (
-    type VARCHAR(100) PRIMARY KEY
+    type domaine_enum PRIMARY KEY
 );
 
 CREATE TABLE mitigation_potentiel (
@@ -153,6 +154,4 @@ CREATE TABLE scenario_attaque_reel_domaine_attaque (
     id_domaine_attaque VARCHAR(100) NOT NULL REFERENCES domaine_attaque(type),
     PRIMARY KEY (id_s_a_r, id_domaine_attaque)
 );
-/*SELECT COUNT(*) FROM scenario_attaque_reel_domaine_attaque GROUP BY id_s_a_r HAVING COUNT(*) <= 6*/
-/*Nous utiliserons cette requête en pyhton pour gérer la contrainte de cardinalité)*/
 
