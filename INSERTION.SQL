@@ -34,14 +34,14 @@ VALUES
 
 INSERT INTO cve (id, description, date_publi, niveau_de_severite, cvss, statut_mitigation, ref_ext, id_cwe)
 VALUES 
-('CVE-2024-3332', 'Un composant BLE-5.2 malveillant peut envoyer un ordre spécifique de séquences de paquets pour provoquer une attaque de type Denial of Service (DoS) sur le capteur', '2024-03-12', 'Élevé', 8, 'En cours d''investigation', 'https://nvd.nist.gov/vuln/detail/CVE-2024-3332', 'CWE-400');
+('CVE-2024-3332', 'Un composant BLE-5.2 malveillant peut envoyer un ordre spécifique de séquences de paquets pour provoquer une attaque de type Denial of Service (DoS) sur le capteur', '2024-03-12', 'Élevé', 8, 'En cours d''investigation', 'https://nvd.nist.gov/vuln/detail/CVE-2024-3332', 'CWE-400'),
 ('CVE-2023-4567', 'La caméra IoT Cam-IoT-002 est vulnérable à une attaque où un acteur distant non authentifié peut déclencher une surcharge mémoire par l’envoi de flux vidéo manipulés.', '2023-09-15', 'Moyen', 6, 'Atténuation disponible', 'https://nvd.nist.gov/vuln/detail/CVE-2023-4567', 'CWE-730');
 
 INSERT INTO dispositif_iot_cve (id_dispositif_iot, id_cve)
 VALUES 
-('Temp-IoT-001', 'CVE-2024-3332');
-('Temp-IoT-001', 'CVE-2023-4567');
-('Temp-IoT-002', 'CVE-2023-4567');
+('Temp-IoT-001', 'CVE-2024-3332'),
+('Temp-IoT-001', 'CVE-2023-4567'),
+('Temp-IoT-002', 'CVE-2023-4567'),
 ('Cam-IoT-003', 'CVE-2023-4567');
 
 INSERT INTO protocole_de_com_cve (id_protocole, version_protocole, id_cve)
