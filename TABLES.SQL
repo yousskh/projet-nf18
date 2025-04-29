@@ -78,7 +78,7 @@ CREATE TABLE scenario_attaque_model (
     id          VARCHAR(100) PRIMARY KEY,
     description TEXT,
     id_cwe      VARCHAR(100) NOT NULL REFERENCES cwe(id),
-    id_capec    VARCHAR(100) NOT NULL REFERENCES capec(id),
+    id_capec    VARCHAR(100) NOT NULL REFERENCES capec(id)
 );
 
 CREATE TABLE scenario_attaque_reel (
