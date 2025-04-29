@@ -1,3 +1,4 @@
+/*Quels sont les composants IoT ayant le plus grand nombre de CVE non mitigées ?*/
 SELECT nom, COUNT(*)
 FROM dispositif_iot
 INNER JOIN dispositif_iot_cve
