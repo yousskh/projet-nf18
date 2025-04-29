@@ -25,9 +25,8 @@ Domaine_attaque(#type:string)
 Mitigation_potentiel(#id:string, desc:string OPTIONAL)
 
 Scenario_attaque_model(#id:string, desc:string OPTIONAL, idCWE=>CWE(id), idCAPEC=>CAPEC(id)) avec Projection(Scenario_attaque_model,idCWE) in Projection(CWE,id) and Projection(Scenario_attaque_model,idCAPEC) in Projection(CAPEC,id)
-Scenario_attaque_reel(#id:string, desc:string OPTIONAL, proba_de_real:Niv, severite:Niv, statut:bool, idScenario_attaque_model=>Scenario_attaque_model(id), idCVE=>CVE(id), idCAPEC=>CAPEC(id), Domaine_attaque1=>Domaine_attaque, Domaine_attaque2=>Domaine_attaque, Domaine_attaque3=>Domaine_attaque, Domaine_attaque4=>Domaine_attaque, Domaine_attaque5=>Domaine_attaque, Domaine_attaque6=>Domaine_attaque)
+Scenario_attaque_reel(#id:string, desc:string OPTIONAL, proba_de_real:Niv, severite:Niv, statut:bool, idScenario_attaque_model=>Scenario_attaque_model(id), idCVE=>CVE(id), idCAPEC=>CAPEC(id))
 avec Projection(Scenario_attaque_reel,idCVE) in Projection(CVE,id) and Projection(Scenario_attaque_reel,idCAPEC) in Projection(CAPEC,id)
-et Domaine_attaque1 NOT NULL et Domaine_attaque2,Domaine_attaque3,Domaine_attaque4,Domaine_attaque5,Domaine_attaque6 NULLABLE
 
 Classes d'associations:
 Dispositif_IOT_CVE(#idDispositif_IOT=>Dispositif_IOT(id), #idCVE=>CVE(id))
