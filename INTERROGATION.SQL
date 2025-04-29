@@ -6,7 +6,8 @@ INNER JOIN cve
 ON dispositif_iot_cve.id_cve = cve.id 
 AND NOT cve.statut_mitigation = 'Correctif publié'
 GROUP BY nom
-ORDER BY COUNT(*) DESC;
+ORDER BY COUNT(*) DESC
+LIMIT 10;
 
 
 
@@ -29,10 +30,13 @@ FROM (
 
 /*Quels sont les trois événements de menace (CAPEC) les plus fréquents dans les implémentations de scénarios réels associés à des vulnérabilités critiques (CVSS > 8) ?*/
 
-SELECT TOP 3 id, nom 
+SELECT id, nom 
 FROM capec
 JOIN scenario_attaque_reel ON scenario_attaque_reel.id_capec = capec.id.capec 
 JOIN cve ON scenario_attaque_reel.id_cve = cve.id 
-WHERE c.cvss > 8 
-GROUP BY ca.nom 
-ORDER BY COUNRT(*) DESC;
+WHERE cve.cvss > 8 
+GROUP BY capec.nom 
+ORDER BY COUNT(*) DESC
+LIMIT 3;
+
+
