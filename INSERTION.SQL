@@ -66,7 +66,7 @@ VALUES ('Logiciel'), ('Materiel'), ('Communication'), ('Chaine dalimentation'), 
 INSERT INTO scenario_attaque_reel_domaine_attaque (id_s_a_r, id_domaine_attaque)
 VALUES 
 ('IMSA-1.1', 'Logiciel'),
-('IMSA-1.1', 'Communications');
+('IMSA-1.1', 'Communication');
 
 INSERT INTO mitigation_potentiel (id, description)
 VALUES 
