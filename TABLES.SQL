@@ -151,7 +151,7 @@ CREATE TABLE scenario_attaque_reel_mitigation_potentiel (
 
 CREATE TABLE scenario_attaque_reel_domaine_attaque (
     id_s_a_r          VARCHAR(100) NOT NULL REFERENCES scenario_attaque_reel(id),
-    id_domaine_attaque VARCHAR(100) NOT NULL REFERENCES domaine_attaque(type),
+    id_domaine_attaque domaine_enum NOT NULL REFERENCES domaine_attaque(type),
     PRIMARY KEY (id_s_a_r, id_domaine_attaque)
 );
 
