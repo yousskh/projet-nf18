@@ -6,4 +6,4 @@ INNER JOIN cve
 ON dispositif_iot_cve.id_cve = cve.id 
 AND NOT cve.statut_mitigation = 'Correctif publié'
 GROUP BY id_dispositif_iot
-ORDER BY COUNT(*) DESC
+ORDER BY COUNT(*) DESC;
