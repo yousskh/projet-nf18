@@ -20,8 +20,8 @@ VALUES
 
 INSERT INTO dispositif_iot (id, nom, fabricant, ram, cpu, conso)
 VALUES 
-('Temp-IoT-001', 'Capteur Temp-IoT-001', 'TechSensors Inc', 64, 8, 0.9); 
-('Temp-IoT-002', 'Capteur Temp-IoT-002', 'TechSensors Inc', 64, 8, 0.5);
+('Temp-IoT-001', 'Capteur Temp-IoT-001', 'TechSensors Inc', 64, 8, 0.9),
+('Temp-IoT-002', 'Capteur Temp-IoT-002', 'TechSensors Inc', 64, 8, 0.5),
 ('Cam-IoT-003', 'Caméra IoT de sécurité Cam-IoT-002', 'SecureVision Ltd', 256, 48, 1.2);
 
 INSERT INTO protocole_de_com (id, version, type_chiffre, debit, freq, bande_passante, porte)
