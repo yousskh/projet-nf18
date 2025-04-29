@@ -61,7 +61,7 @@ VALUES
 ('IMSA-1.1', 'Attaque DoS via BLE-5.2 sur Temp-IoT-001 exploitant CVE-2024-3332 et CAPEC-153.', 'Élevé', 'Élevé', TRUE, 'MSA-1', 'CVE-2024-3332', 'CAPEC-153');
 
 INSERT INTO domaine_attaque (type)
-VALUES ('Logiciel'), ('Communications');
+VALUES ('Logiciel'), ('Materiel'), ('Communication'), ('Chaine dalimentation'), ('Ingenierie sociale'), ('Securite physique');
 
 INSERT INTO scenario_attaque_reel_domaine_attaque (id_s_a_r, id_domaine_attaque)
 VALUES 
