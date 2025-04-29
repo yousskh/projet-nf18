@@ -15,7 +15,7 @@ LIMIT 10;
 /* protocole courte portée IoT associé au plus grand nombre de modèles de scénarios d'attaque */
 SELECT id, MAX(protocoles.num)
 FROM (
-   SELECT protocole_de_com.id, COUNT(*) AS num
+    SELECT protocole_de_com.id, COUNT(*) AS num
     FROM protocole_de_com, protocole_de_com_cve, cve, cwe
     WHERE protocole_de_com.portee = 'Courte'
     AND protocole_de_com_cve.id_protocole = protocole_de_com.id
