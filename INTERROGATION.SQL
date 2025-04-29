@@ -23,5 +23,14 @@ ON cve.id = protocole_de_com_cve.id_cve
 INNER JOIN protocole_de_com
 ON protocole_de_com_cve.id_protocole = protocole_de_com.id
 AND portee = 'Courte'
-
 protocole -> cve -> cwe -> scenario attaque modele
+
+/*Quels sont les trois événements de menace (CAPEC) les plus fréquents dans les implémentations de scénarios réels associés à des vulnérabilités critiques (CVSS > 8) ?*/
+
+SELECT TOP 3 id, nom 
+FROM capec
+JOIN scenario_attaque_reel ON scenario_attaque_reel.id_capec = capec.id.capec 
+JOIN cve ON scenario_attaque_reel.id_cve = cve.id 
+WHERE c.cvss > 8 
+GROUP BY ca.nom 
+ORDER BY COUNRT(*) DESC;
