@@ -11,19 +11,21 @@ ORDER BY COUNT(*) DESC;
 
 
 /* protocole courte portée IoT associé au plus grand nombre de modèles de scénarios d'attaque */
-SELECT *, MAX(scenarios.num)
-FROM (SELECT COUNT(*) AS num
-    FROM 
-) scenarios
+SELECT *, MAX(protocoles.num)
+FROM (
+    SELECT nom, COUNT(*) AS num
+    FROM protocole_de_com
+    INNER JOIN protocole_de_com_cve
+    ON protocole_de_com_cve.id_protocole = protocole_de_com.id
+    INNER JOIN cve
+    ON cve.id = protocole_de_com_cve.id_cve
+    INNER JOIN cwe
+    ON cve.id_cwe = cwe.id
+    WHERE portee = 'Courte'
+    GROUP BY nom 
+) protocoles
 
-SELECT * 
-FROM cve
-INNER JOIN protocole_de_com_cve
-ON cve.id = protocole_de_com_cve.id_cve
-INNER JOIN protocole_de_com
-ON protocole_de_com_cve.id_protocole = protocole_de_com.id
-AND portee = 'Courte'
-protocole -> cve -> cwe -> scenario attaque modele
+
 
 /*Quels sont les trois événements de menace (CAPEC) les plus fréquents dans les implémentations de scénarios réels associés à des vulnérabilités critiques (CVSS > 8) ?*/
 
