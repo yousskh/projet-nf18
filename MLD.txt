@@ -18,7 +18,7 @@ CWE(#id:string, desc:string OPTIONAL, nom:string)
 CVE(#id:string, desc:string OPTIONAL, date_publi:date, niveau_de_severite:Niv, cvss:float, statut_mitigation:Statue, ref_ext:string, idCWE=>CWE(id)) AVEC (0<cvss<10)
 CAPEC(#id:string, desc:string OPTIONAL, nom:string, competence_attaque:Competence, ressource:Niv)
 
-Dispositif_IOT(#id:string, nom:string, fabricant:string, ram:int, cpu:int, conso:float) AVEC (ram>0 and cpu>0 and conso>0)
+Dispositif_IOT(#id:string, nom:string, fabricant:string, ram:int, cpu:int, conso:float) AVEC (ram>0 and cpu>0 and conso>0) + Contient la méthode Contrainte() qui calcul le type de contrainte en fonction de (ram, cpu, conso)
 Protocole_de_com(#id:string, #version:string, type_chiffre:string, debit:float, freq:float, bande_passante:float, porte:enum{Courte,Longue}) AVEC (debit>0 and freq>0 and bande_passante>0)
 
 Plateforme_applicable(#id:string, desc:string, language_prog:string)
@@ -26,8 +26,7 @@ Domaine_attaque(#type:Domaine)
 Mitigation_potentiel(#id:string, desc:string OPTIONAL)
 
 Scenario_attaque_model(#id:string, desc:string OPTIONAL, idCWE=>CWE(id), idCAPEC=>CAPEC(id)) avec Projection(Scenario_attaque_model,idCWE) in Projection(CWE,id) and Projection(Scenario_attaque_model,idCAPEC) in Projection(CAPEC,id)
-Scenario_attaque_reel(#id:string, desc:string OPTIONAL, proba_de_real:Niv, severite:Niv, statut:bool, idScenario_attaque_model=>Scenario_attaque_model(id), idCVE=>CVE(id), idCAPEC=>CAPEC(id))
-avec Projection(Scenario_attaque_reel,idCVE) in Projection(CVE,id) and Projection(Scenario_attaque_reel,idCAPEC) in Projection(CAPEC,id)
+Scenario_attaque_reel(#id:string, desc:string OPTIONAL, proba_de_real:Niv, severite:Niv, statut:bool, idScenario_attaque_model=>Scenario_attaque_model(id), idCVE=>CVE(id), idCAPEC=>CAPEC(id), idDispositif_IOT=>Dispositif_IOT(id), idProtocole=>Protocole_de_com(id), verProtocole=>Protocole_de_com(version))
 
 Classes d'associations:
 Dispositif_IOT_CVE(#idDispositif_IOT=>Dispositif_IOT(id), #idCVE=>CVE(id))
@@ -42,5 +41,8 @@ CAPEC_CVE(#idCAPEC=>CAPEC(id),#idCVE=>CVE(id))
 CAPEC_CWE(#idCAPEC=>CAPEC(id),#idCWE=>CWE(id))
 
 Scenario_attaque_reel_Mitigation_potentiel(#idS_a_r=>Scenario_attaque_reel(id), #idM_p=>Mitigation_potentiel(id))
-Scenario_attaque_reel_Domaine_Attaque(#idS_a_r=>Scenario_attaque_reel(id), #idDomaine_attaque=>Domaine_attaque(type))
+Scenario_attaque_reel_Domaine_Attaque(#idS_a_r=>Scenario_attaque_reel(id), #idDomaine_attaque=>Domaine_attaque(type)) 
+avec PROJECTION(Scenario_attaque_reel_Domaine_Attaque, idS_a_r) =  PROJECTION(Scenario_attaque_reel, id)
+
+
 
