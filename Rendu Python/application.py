@@ -1,4 +1,4 @@
-from Insertion import *
+from insertion import *
 from connexion import *
 from modification import *
 from suppression import *
