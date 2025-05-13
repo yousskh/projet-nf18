@@ -181,7 +181,7 @@ CREATE TABLE scenario_attaque_reel_domaine_attaque (
 SELECT sar.id
 FROM scenario_attaque_reel sar
 LEFT JOIN scenario_attaque_reel_domaine_attaque sarda
-  ON sar.id = sarda.id_domaine_attaque
+  ON sar.id = sarda.id_s_a_r
 WHERE sarda.id_s_a_r IS NULL;
 
 CREATE FUNCTION check_domaine()
