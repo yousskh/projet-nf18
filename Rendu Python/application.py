@@ -24,10 +24,7 @@ def main():
             while repInsertion < 1 or repInsertion > 2:
                 print("Veuillez entrer un numero correct.")
                 repInsertion = int(input("Votre choix : "))
-            if repInsertion == 1:
-                insererDispositifIoT(conn, cur)
-            elif repInsertion == 2:
-                insererProtocole_de_com(conn, cur)
+            insererDispositifIoT(conn, cur, repInsertion)
 
 
         ## Si l'utilisateur choisit l'option Modification
