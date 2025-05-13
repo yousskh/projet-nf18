@@ -42,7 +42,7 @@ CAPEC_CWE(#idCAPEC=>CAPEC(id),#idCWE=>CWE(id))
 
 Scenario_attaque_reel_Mitigation_potentiel(#idS_a_r=>Scenario_attaque_reel(id), #idM_p=>Mitigation_potentiel(id))
 Scenario_attaque_reel_Domaine_Attaque(#idS_a_r=>Scenario_attaque_reel(id), #idDomaine_attaque=>Domaine_attaque(type)) 
-avec PROJECTION(Scenario_attaque_reel_Mitigation_potentiel, idS_a_r) =  PROJECTION(Scenario_attaque_reel, id)
+avec PROJECTION(Scenario_attaque_reel_Domaine_Attaque, idS_a_r) =  PROJECTION(Scenario_attaque_reel, id)
 
 
 
