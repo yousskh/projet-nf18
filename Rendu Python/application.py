@@ -24,10 +24,7 @@ def main():
             while repInsertion < 1 or repInsertion > 2:
                 print("Veuillez entrer un numero correct.")
                 repInsertion = int(input("Votre choix : "))
-            if repInsertion == 1:
-                insererDispositifIoT(conn, cur)
-            elif repInsertion == 2:
-                insererProtocole_de_com(conn, cur)
+            insererDispositifIoT(cur, repInsertion)
 
 
         ## Si l'utilisateur choisit l'option Modification
@@ -87,10 +84,4 @@ def main():
             close(conn)
 
 
-def info_table():
-    conn, cur = connexion()
-    nom_table = input("Entrez nom table: ")
-    curseur.execute(
-        f"SELECT column_name, data_type FROM INFORMATION_SCHEMA.COLUMNS WHERE table_name = '{nom_table}'")
-    print(curseur.fetchall())
-    close(conn)
+
