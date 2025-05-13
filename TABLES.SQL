@@ -43,8 +43,25 @@ CREATE TABLE dispositif_iot (
     fabricant VARCHAR(100) NOT NULL,
     ram       INTEGER NOT NULL CHECK (ram  > 0),
     cpu       INTEGER NOT NULL CHECK (cpu  > 0),
-    conso     FLOAT NOT NULL CHECK (conso > 0)
+    conso     FLOAT NOT NULL CHECK (conso > 0) 
 );
+
+CREATE FUNCTION calcul_contrainte(ram INT, cpu INT, conso FLOAT)
+RETURNS TEXT AS $$
+BEGIN
+    IF ram <= 128 AND cpu <= 16 AND conso <= 0.1 THEN
+        RETURN 'Très contraints';
+    ELSIF ram <= 512 AND ram >= 128 AND cpu <= 100 AND cpu >=16 AND conso <= 0.5 AND conso >=0.1 THEN
+        RETURN 'Moyennement contraints';
+    ELSE
+        RETURN 'Non contraints';
+    END IF;
+END;
+$$ LANGUAGE SQL;
+
+/*Pour appeler la fonction*/
+SELECT id, nom, calcul_contrainte(ram, cpu, conso) AS niveau_contrainte
+FROM dispositif_iot;
 
 /* Protocole_de_com : héritage par classe mère (portee = discriminant) */
 CREATE TABLE protocole_de_com (
@@ -90,8 +107,13 @@ CREATE TABLE scenario_attaque_reel (
     statut                    BOOLEAN  NOT NULL,
     id_scenario_attaque_model VARCHAR(100) NOT NULL REFERENCES scenario_attaque_model(id),
     id_cve                    VARCHAR(100) NOT NULL REFERENCES cve(id),
-    id_capec                  VARCHAR(100) NOT NULL REFERENCES capec(id)
+    id_capec                  VARCHAR(100) NOT NULL REFERENCES capec(id),
+    id_dispositif_iot         VARCHAR(100) NOT NULL REFERENCES dispositif_iot(id),
+    id_protocole              VARCHAR(100) NOT NULL,
+    version_protocole         VARCHAR(100) NOT NULL,
+    FOREIGN KEY (id_protocole, version_protocole) REFERENCES protocole_de_com(id,version)
 );
+
 
 /* ASSOCIATIONS */
 CREATE TABLE dispositif_iot_cve (
@@ -152,6 +174,32 @@ CREATE TABLE scenario_attaque_reel_mitigation_potentiel (
 CREATE TABLE scenario_attaque_reel_domaine_attaque (
     id_s_a_r          VARCHAR(100) NOT NULL REFERENCES scenario_attaque_reel(id),
     id_domaine_attaque domaine_enum NOT NULL REFERENCES domaine_attaque(type),
-    PRIMARY KEY (id_s_a_r, id_domaine_attaque)
+    PRIMARY KEY (id_s_a_r, id_domaine_attaque)  
 );
 
+/*Regarde s'il y a bien le scénario d'attaque réel*/
+SELECT sar.id
+FROM scenario_attaque_reel sar
+LEFT JOIN scenario_attaque_reel_domaine_attaque sarda
+  ON sar.id = sarda.id_domaine_attaque
+WHERE sarda.id_s_a_r IS NULL;
+
+CREATE FUNCTION check_domaine()
+RETURNS trigger AS $$
+BEGIN
+    PERFORM 1 FROM scenario_attaque_reel_domaine_attaque
+    WHERE id_s_a_r = NEW.id;
+
+    IF NOT FOUND THEN
+        RAISE EXCEPTION 'Un scénario d''attaque réel (%s) doit être associé à au moins un domaine d''attaque.', NEW.id;
+    END IF;
+
+    RETURN NEW;
+END;
+$$ LANGUAGE SQL;
+
+
+CREATE TRIGGER check_domaine_min_1
+AFTER INSERT ON scenario_attaque_reel
+FOR EACH ROW
+EXECUTE FUNCTION check_domaine();
