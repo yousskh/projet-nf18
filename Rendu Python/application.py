@@ -87,10 +87,4 @@ def main():
             close(conn)
 
 
-def info_table():
-    conn, cur = connexion()
-    nom_table = input("Entrez nom table: ")
-    curseur.execute(
-        f"SELECT column_name, data_type FROM INFORMATION_SCHEMA.COLUMNS WHERE table_name = '{nom_table}'")
-    print(curseur.fetchall())
-    close(conn)
+
