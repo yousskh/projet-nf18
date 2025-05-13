@@ -1,0 +1,67 @@
+Dispositif_IOT(id, nom, fabricant, ram, cpu, conso)
+Clés candidates: {id}
+PK: id
+Dependances fonctionnelles: id -> nom, fabricant, ram, cpu, conso
+
+1NF: Il possède une clé et ses attributs sont atomiques (1 seul information par attribut)
+donc Dispositif et en 1NF.
+2NF: Nous sommes en présence d'une clé non composée donc une partie de la clé ne peut pas définir un attribut non clé et Dispositif_IOT est en 1NF.
+3NF: Un ou plusieurs attributs non clés ne permettent pas de déduire un ou plusieurs autres attributs non clés et Dispositif_IOT est en 2NF. (cela est vrai car nous n'avont pas prévu d'attribut qui stocke le resultat de la methode contrainte() qui calcul la contrainte en fonction de RAM, CPU, Conso)
+BCNF: Un ou plusieurs attributs non clés ne peuvent pas déduire avec certitude l'identifiant du dispositif Dispositif_IOT est en 3NF.
+
+
+
+
+Protocole_de_com(id, version, type_chiffre, debit, freq, bande_passante, porte)
+Clés candidates: {id, version}
+PK: {id, version}
+Dependances Fonctionnelles: 
+{id, version} -> type_chiffre, debit, freq, bande_passante, porte
+
+1NF: Attributs atomiques et existances d'une clé.
+2NF: 1NF et tous les attributs non clés dépendent de la totalité de la PK.
+3NF: 2NF et un ou plusieurs attributs non clés ne permettent pas de déduire un ou plusieurs autres attributs non clés
+BCNF: Seul déterminant non trivial est la PK.
+
+
+
+
+CVE(id, desc, date_publi, cvss, niveau_de_severite, statut_mitigation, ref_ext)
+Clé candidates: {id}
+PK:{id}
+Dependances fonctionnelles: id -> desc, date_publi, cvss, niveau_de_severite, ref_ext)
+
+1NF: attributs atomiques
+2NF: PK simple
+3NF: aucune dépendances fonctionnelles transitives (ici on fait l'hypothese que le cvss ne definit pas niveau_de_severite)
+BCNF: PK est le seul determinant non trivial
+
+
+
+
+
+CWE(id, nom, desc)
+Clé candidates: {id}, nom n'est pas definit comme unique donc n'est pas une clé candidate
+PK:{id}
+Dependances fonctionnelles: id -> nom, desc
+
+1NF: attributs atomiques
+2NF: PK simple
+3NF: pas de dependances fonctionnelles transitive entre non clés
+BCNF: le seul determinant est la PK
+
+
+
+
+
+Plateforme_applicable(id, desc, language_prog )
+Clé candidates:{id}
+PK:{id}
+Dependances fonctionnelles: id -> desc, language_prog
+
+1NF: attributs atomiques
+2NF: PK simple
+3NF: aps de dependances fonctionnelles transitives
+BCNF: le seul determinant est la PK
+
+
