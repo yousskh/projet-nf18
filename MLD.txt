@@ -26,7 +26,7 @@ Domaine_attaque(#type:Domaine)
 Mitigation_potentiel(#id:string, desc:string OPTIONAL)
 
 Scenario_attaque_model(#id:string, desc:string OPTIONAL, idCWE=>CWE(id), idCAPEC=>CAPEC(id)) avec Projection(Scenario_attaque_model,idCWE) in Projection(CWE,id) and Projection(Scenario_attaque_model,idCAPEC) in Projection(CAPEC,id)
-Scenario_attaque_reel(#id:string, desc:string OPTIONAL, proba_de_real:Niv, severite:Niv, statut:bool, idScenario_attaque_model=>Scenario_attaque_model(id), idCVE=>CVE(id), idCAPEC=>CAPEC(id), idDispositif_IOT=>Dispositif_IOT(id), (idProtocole, verProtocole)=>Protocole_de_com(id, version))
+Scenario_attaque_reel(#id:string, desc:string OPTIONAL, proba_de_real:Niv, severite:Niv, statut:bool, idScenario_attaque_model=>Scenario_attaque_model(id), idCVE=>CVE(id), idCAPEC=>CAPEC(id), idDispositif_IOT=>Dispositif_IOT(id), idProtocole=>Protocole_de_com(id), verProtocole=>Protocole_de_com(version))
 avec Projection(Scenario_attaque_reel,idCVE) in Projection(CVE,id) and Projection(Scenario_attaque_reel,idCAPEC) in Projection(CAPEC,id)
 
 Classes d'associations:
