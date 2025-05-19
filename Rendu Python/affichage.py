@@ -10,25 +10,27 @@ def AfficheMenuPrincipal():
 def MenuInsertion():
     """Insertion de données"""
     print("Insertion de données")
-    print("""\n1. Dispositif_IoT\n2. Protocole_de_com\n""")
+    print("""\n1. dispositif_iot\n2. protocole_de_com\n""")
 
 
 def MenuModification():
     """Modification de données"""
     print("Modification de données")
-    print("""\n1. Dispositif_IoT\n2. Protocole_de_com\n""")
+    print("""\n1. dispositif_iot\n2. protocole_de_com\n""")
 
 
 def MenuSuppression():
     """Suppression de données"""
-    print("Suppression de données")
-    print("""\n1. Dispositif_IoT\n2. Protocole_de_com\n""")
+    print("Suppression d'une donnée")
+    print("""\n1. dispositif_iot\n2. protocole_de_com\n""")
+    print("Suppression de toute la table")
+    print("""\n3. dispositif_iot\n4. protocole_de_com\n""")
 
 
 def MenuAffichage():
     """Affichage des données"""
     print("Choisissez une table: ")
-    print("""\n1. Dispositif_IoT\n2. Protocole_de_com\n""")
+    print("""\n1.dispositif_iot\n2.protocole_de_com\n3.CVE\n4.CWE\n5.CAPEC""")
 
 
 def AfficherTable(cur, table):
