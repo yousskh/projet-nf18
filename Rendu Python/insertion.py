@@ -18,7 +18,7 @@ columns = {
 }
 
 
-def insererDispositifIoT(cursor, table):
+def insererDispositifIoTouProtocole(cursor, table):
     columns_names = []
     values = []
     # selon la table choisie, on demande une valeur pour chaque colonne
