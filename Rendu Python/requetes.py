@@ -59,13 +59,13 @@ def CAPEC_ScenarioReel():
 
 
 def getDispositifIoT(curseur):
-    sql = "SELECT id FROM Dispositif_IoT"
+    sql = "SELECT id FROM dispositif_iot"
     curseur.execute(sql)
     dispositifs = curseur.fetchall()
     return dispositifs
 
 def getProtocole_de_com(curseur):
-    sql = "SELECT id FROM Protocole_de_com"
+    sql = "SELECT id FROM protocole_de_com"
     curseur.execute(sql)
     protocoles = curseur.fetchall()
     return protocoles
