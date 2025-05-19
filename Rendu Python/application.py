@@ -1,8 +1,13 @@
 from insertion import *
 from connexion import *
 from modification import *
+from affichage import *
 from suppression import *
 
+def contrainte(cursor):
+    AfficherTable(cursor, "dispositif_iot")
+
+    return
 
 def main():
     ## Tout d'abord, connection à la base de données
@@ -24,7 +29,7 @@ def main():
             while repInsertion < 1 or repInsertion > 2:
                 print("Veuillez entrer un numero correct.")
                 repInsertion = int(input("Votre choix : "))
-            insererDispositifIoT(cur, repInsertion)
+            insererDispositifIoTouProtocole(cur, repInsertion)
 
 
         ## Si l'utilisateur choisit l'option Modification
@@ -48,23 +53,36 @@ def main():
                 print("Veuillez entrer un numero correct.")
                 repSuppresion = int(input("Votre choix : "))
             if repSuppresion == 1:
-                supprimerDispositifIoT(conn)
+                supprimer_dispositif_iot_1(conn)
             elif repSuppresion == 2:
-                supprimerProtocole_de_com(conn)
+                supprimer_protocole_de_com_1(conn)
+            elif repSuppresion == 3:
+                supprimer_dispositif_iot(conn)
+            elif repSuppresion == 4:
+                supprimer_protocole_de_com(conn)
 
 
         ## Si l'utilisateur choisit l'option Affichage
         elif reponse == 4:
             MenuAffichage()
             repAffiche = int(input("Entrez le numero correspondant à une table : "))
-            while repAffiche < 1 or repAffiche > 2:
+            while repAffiche < 1 or repAffiche > 5:
                 print("Veuillez entrer un numero correct.")
                 repAffiche = int(input("Votre choix : "))
             if repAffiche == 1:
-                table = "DispositifIoT"
+                table = "dispositif_iot"
                 AfficherTable(cur, table)
             if repAffiche == 2:
-                table = "Protocole_de_com"
+                table = "protocole_de_com"
+                AfficherTable(cur, table)
+            if repAffiche == 3:
+                table = "cve"
+                AfficherTable(cur, table)
+            if repAffiche == 4:
+                table = "cwe"
+                AfficherTable(cur, table)
+            if repAffiche == 5:
+                table = "capec"
                 AfficherTable(cur, table)
 
 
