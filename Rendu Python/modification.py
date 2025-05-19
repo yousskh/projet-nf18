@@ -3,7 +3,7 @@ from requetes import *
 
 def modifierDispositifIoT(conn, curseur):
     print("*** Modification d'un dispositif IoT ***")
-    AfficherTable(curseur, 'Dispositif_IoT')
+    AfficherTable(curseur, 'dispositif_iot')
     dispositif = int(input("id du dispositif à modifier : "))
 
     if dispositif in [c[0] for c in getDispositifIoT(curseur)]:
@@ -11,7 +11,7 @@ def modifierDispositifIoT(conn, curseur):
         RAM = input("\n RAM : ")
         CPU = input("\n CPU : ")
         Conso = input("\n Conso : ")
-        sql = f"UPDATE Dispositif_IoT SET fabriquant = '{fabriquant}', RAM = '{RAM}', CPU = '{CPU}', Conso = '{Conso}' WHERE id = '{dispositif}'"
+        sql = f"UPDATE dispositif_iot SET fabriquant = '{fabriquant}', RAM = '{RAM}', CPU = '{CPU}', Conso = '{Conso}' WHERE id = '{dispositif}'"
         # Mise à jour de la BDD
         try:
             curseur.execute(sql)
@@ -26,7 +26,7 @@ def modifierDispositifIoT(conn, curseur):
 
 def modifierProtocole_de_com(conn, curseur):
     print("*** Modification d'un protocole de com ***")
-    AfficherTable(curseur, 'Protocole_de_com')
+    AfficherTable(curseur, 'protocole_de_com')
     protocole = int(input("id du protocole de communication à modifier : "))
 
     if protocole in [c[0] for c in getProtocole_de_com(curseur)]:
@@ -35,7 +35,7 @@ def modifierProtocole_de_com(conn, curseur):
         debit = input("\n debit : ")
         freq = input("\n freq : ")
         bande_passante = input("\n bande_passante : ")
-        sql = f"UPDATE Protocole_de_com SET version = '{version}', type_chiffre = '{type_chiffre}', debit = '{debit}', freq = '{freq}', bande_passante = '{bande_passante}' WHERE id = {protocole}"
+        sql = f"UPDATE protocole_de_com SET version = '{version}', type_chiffre = '{type_chiffre}', debit = '{debit}', freq = '{freq}', bande_passante = '{bande_passante}' WHERE id = {protocole}"
 
         # Mise à jour de la BDD
         try:
