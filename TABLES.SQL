@@ -1,7 +1,7 @@
 /* ENUMS */
 CREATE TYPE niv_enum        AS ENUM ('Faible','Moyen','Élevé');
 CREATE TYPE competence_enum AS ENUM ('Débutant','Intermédiaire','Avancé');
-CREATE TYPE statue_enum     AS ENUM ('Non disponible',
+CREATE TYPE status_enum     AS ENUM ('Non disponible',
                                      'En cours d''investigation',
                                      'Atténuation disponible',
                                      'Correctif publié');
@@ -23,7 +23,7 @@ CREATE TABLE cve (
     date_publi         DATE NOT NULL,
     niveau_de_severite niv_enum   NOT NULL,
     cvss               FLOAT    NOT NULL CHECK (cvss > 0 AND cvss < 10),
-    statut_mitigation  statue_enum NOT NULL,
+    statut_mitigation  status_enum NOT NULL,
     ref_ext            TEXT NOT NULL,
     id_cwe             VARCHAR(100) NOT NULL REFERENCES cwe(id)
 );

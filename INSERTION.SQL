@@ -68,16 +68,16 @@ VALUES
 INSERT INTO protocole_de_com (id, version, type_chiffre, debit, freq, bande_passante, portee)
 VALUES 
 ('BLE', '5.2', 'AES-128', 1, 2400, 2, 'Courte'),
-('WiFi', '6', 'WPA3', 9.6, 2400, 20, 'Moyenne'),
+('WiFi', '6', 'WPA3', 9.6, 2400, 20, 'Courte'),
 ('ZigBee', '3.0', 'AES-128', 0.25, 2400, 0.25, 'Courte'),
 ('LoRaWAN', '1.0', 'AES-128', 0.03, 868, 0.5, 'Longue'),
-('NFC', '1.0', 'AES-128', 0.424, 13.56, 0.01, 'Très courte'),
-('WiFi', '5', 'WPA2', 6.9, 2400, 20, 'Moyenne'),
+('NFC', '1.0', 'AES-128', 0.424, 13.56, 0.01, 'Courte'),
+('WiFi', '5', 'WPA2', 6.9, 2400, 20, 'Longue'),
 ('BLE', '4.2', 'AES-128', 1, 2400, 1, 'Courte'),
 ('BLE', '5.0', 'AES-128', 2, 2400, 2, 'Courte'),
 ('LoRaWAN', '1.0.2', 'AES-128', 0.05, 868, 0.5, 'Longue'),
-('Thread', '1.1', 'AES-CCM', 0.25, 2400, 1, 'Moyenne'),
-('Z-Wave', '700', 'S2', 0.1, 908.4, 0.1, 'Moyenne'),
+('Thread', '1.1', 'AES-CCM', 0.25, 2400, 1, 'Longue'),
+('Z-Wave', '700', 'S2', 0.1, 908.4, 0.1, 'Courte'),
 ('Sigfox', 'RC1', 'Custom', 0.1, 868, 0.1, 'Longue');
 
 INSERT INTO dispositif_iot_protocole_de_com (id_dispositif_iot, id_protocole, version_protocole)
@@ -92,9 +92,7 @@ VALUES
 ('Cam-IoT-003', 'WiFi', '5'),
 ('Cam-IoT-003', 'Thread', '1.1'),
 ('Light-IoT-004', 'ZigBee', '3.0'),
-('Smoke-IoT-006', 'LoRaWAN', '1.0.2'),
-('IOT-008', 'Z-Wave', '700'),
-('IOT-009', 'Sigfox', 'RC1');
+('Smoke-IoT-006', 'LoRaWAN', '1.0.2');
 
 INSERT INTO scenario_attaque_model (id, description, id_cwe, id_capec)
 VALUES 
@@ -135,20 +133,20 @@ VALUES
 
 INSERT INTO cve (id, description, date_publi, niveau_de_severite, cvss, statut_mitigation, ref_ext, id_cwe)
 VALUES 
-('CVE-2024-3332', 'Un composant BLE-5.2 malveillant peut envoyer un ordre spécifique de séquences de paquets pour provoquer une attaque de type Denial of Service (DoS) sur le capteur', '2024-03-12', 'Élevé', 8, 'En cours d investigation', 'https://nvd.nist.gov/vuln/detail/CVE-2024-3332', 'CWE-400'),
+('CVE-2024-3332', 'Un composant BLE-5.2 malveillant peut envoyer un ordre spécifique de séquences de paquets pour provoquer une attaque de type Denial of Service (DoS) sur le capteur', '2024-03-12', 'Élevé', 8, 'En cours d''investigation', 'https://nvd.nist.gov/vuln/detail/CVE-2024-3332', 'CWE-400'),
 ('CVE-2023-4567', 'La caméra IoT Cam-IoT-002 est vulnérable à une attaque où un acteur distant non authentifié peut déclencher une surcharge mémoire par l’envoi de flux vidéo manipulés.', '2023-09-15', 'Moyen', 6, 'Atténuation disponible', 'https://nvd.nist.gov/vuln/detail/CVE-2023-4567', 'CWE-730'),
-('CVE-2022-1234', 'Un exploit de dépassement de tampon affecte le dispositif Therm-IoT-005', '2022-11-20', 'Élevé', 7.5, 'Atténuation en développement', 'https://nvd.nist.gov/vuln/detail/CVE-2022-1234', 'CWE-119'),
-('CVE-2023-4321', 'Une vulnérabilité dans le protocole ZigBee permet à un attaquant de déclencher une attaque de type DoS sur le dispositif Smoke-IoT-006', '2023-05-10', 'Moyen', 6.2, 'Mitigation proposée', 'https://nvd.nist.gov/vuln/detail/CVE-2023-4321', 'CWE-405'),
-('CVE-2024-1111', 'Une désérialisation incorrecte dans un firmware de caméra permet l’exécution de code à distance.', '2024-01-15', 'Élevé', 8.5, 'En cours d investigation', 'https://nvd.nist.gov/vuln/detail/CVE-2024-1111', 'CWE-502'),
+('CVE-2022-1234', 'Un exploit de dépassement de tampon affecte le dispositif Therm-IoT-005', '2022-11-20', 'Élevé', 7.5, 'Atténuation disponible', 'https://nvd.nist.gov/vuln/detail/CVE-2022-1234', 'CWE-119'),
+('CVE-2023-4321', 'Une vulnérabilité dans le protocole ZigBee permet à un attaquant de déclencher une attaque de type DoS sur le dispositif Smoke-IoT-006', '2023-05-10', 'Moyen', 6.2, 'Correctif publié', 'https://nvd.nist.gov/vuln/detail/CVE-2023-4321', 'CWE-405'),
+('CVE-2024-1111', 'Une désérialisation incorrecte dans un firmware de caméra permet l’exécution de code à distance.', '2024-01-15', 'Élevé', 8.5, 'En cours d''investigation', 'https://nvd.nist.gov/vuln/detail/CVE-2024-1111', 'CWE-502'),
 ('CVE-2024-2222', 'Des mots de passe codés en dur sont présents dans l’interface d’administration.', '2024-02-12', 'Élevé', 7.8, 'Atténuation disponible', 'https://nvd.nist.gov/vuln/detail/CVE-2024-2222', 'CWE-798'),
-('CVE-2024-3333', 'Dépassement de tampon dans le module réseau d’un capteur connecté.', '2024-03-10', 'Critique', 9.1, 'Mitigation proposée', 'https://nvd.nist.gov/vuln/detail/CVE-2024-3333', 'CWE-119'),
-('CVE-2024-4444', 'Une interface utilisateur est vulnérable aux attaques de type CSRF.', '2024-04-02', 'Moyen', 6.2, 'Atténuation en développement', 'https://nvd.nist.gov/vuln/detail/CVE-2024-4444', 'CWE-352'),
-('CVE-2024-5555', 'Les entités XML ne sont pas correctement filtrées, provoquant une attaque XXE.', '2024-03-22', 'Élevé', 7.6, 'En cours d investigation', 'https://nvd.nist.gov/vuln/detail/CVE-2024-5555', 'CWE-611'),
+('CVE-2024-3333', 'Dépassement de tampon dans le module réseau d’un capteur connecté.', '2024-03-10', 'Élevé', 9.1, 'Correctif publié', 'https://nvd.nist.gov/vuln/detail/CVE-2024-3333', 'CWE-119'),
+('CVE-2024-4444', 'Une interface utilisateur est vulnérable aux attaques de type CSRF.', '2024-04-02', 'Moyen', 6.2, 'Atténuation disponible', 'https://nvd.nist.gov/vuln/detail/CVE-2024-4444', 'CWE-352'),
+('CVE-2024-5555', 'Les entités XML ne sont pas correctement filtrées, provoquant une attaque XXE.', '2024-03-22', 'Élevé', 7.6, 'En cours d''investigation', 'https://nvd.nist.gov/vuln/detail/CVE-2024-5555', 'CWE-611'),
 ('CVE-2024-6666', 'Fuite de mémoire due à une consommation excessive de ressources dans un module critique.', '2024-05-01', 'Élevé', 8.0, 'Atténuation disponible', 'https://nvd.nist.gov/vuln/detail/CVE-2024-6666', 'CWE-400'),
-('CVE-2023-7777', 'Un protocole de communication ZigBee mal configuré permet une collecte d’informations.', '2023-11-28', 'Faible', 4.5, 'Mitigation proposée', 'https://nvd.nist.gov/vuln/detail/CVE-2023-7777', 'CWE-200'),
-('CVE-2023-8888', 'Une API vulnérable permet une surcharge mémoire par demande continue.', '2023-12-30', 'Moyen', 6.7, 'En cours d investigation', 'https://nvd.nist.gov/vuln/detail/CVE-2023-8888', 'CWE-405'),
+('CVE-2023-7777', 'Un protocole de communication ZigBee mal configuré permet une collecte d’informations.', '2023-11-28', 'Faible', 4.5, 'Correctif publié', 'https://nvd.nist.gov/vuln/detail/CVE-2023-7777', 'CWE-200'),
+('CVE-2023-8888', 'Une API vulnérable permet une surcharge mémoire par demande continue.', '2023-12-30', 'Moyen', 6.7, 'En cours d''investigation', 'https://nvd.nist.gov/vuln/detail/CVE-2023-8888', 'CWE-405'),
 ('CVE-2022-9999', 'Un attaquant peut forcer l’accès via brute force faute de verrouillage après tentatives.', '2022-09-15', 'Élevé', 7.2, 'Atténuation disponible', 'https://nvd.nist.gov/vuln/detail/CVE-2022-9999', 'CWE-287'),
-('CVE-2022-0001', 'Le composant de chargement de fichiers ne vérifie pas correctement les entités XML.', '2022-03-04', 'Moyen', 5.4, 'Mitigation proposée', 'https://nvd.nist.gov/vuln/detail/CVE-2022-0001', 'CWE-611');
+('CVE-2022-0001', 'Le composant de chargement de fichiers ne vérifie pas correctement les entités XML.', '2022-03-04', 'Moyen', 5.4, 'Correctif publié', 'https://nvd.nist.gov/vuln/detail/CVE-2022-0001', 'CWE-611');
 
 INSERT INTO capec_cve (id_capec, id_cve)
 VALUES 
@@ -174,7 +172,6 @@ VALUES
 ('Cam-IoT-003', 'CVE-2023-3333'),
 ('Door-IoT-007', 'CVE-2024-4444'),
 ('Light-IoT-004', 'CVE-2023-5555'),
-('Temp-IoT-001', 'CVE-2024-9999');;
 
 INSERT INTO protocole_de_com_cve (id_protocole, version_protocole, id_cve)
 VALUES 
@@ -187,27 +184,25 @@ VALUES
 ('ZigBee', '3.0', 'CVE-2022-1234'),
 ('ZigBee', '3.0', 'CVE-2024-3332'),
 ('LoRaWAN', '1.0', 'CVE-2023-4321'),
-('LoRaWAN', '1.0', 'CVE-2023-4567'),
-('NFC', '1.0', 'CVE-2023-4321'),
-('NFC', '1.0', 'CVE-2024-3332');
+('LoRaWAN', '1.0', 'CVE-2023-1234'),
+('NFC', '1.0', 'CVE-2023-4321');
 
 
 INSERT INTO scenario_attaque_reel (id, description, proba_de_real, severite, statut, id_scenario_attaque_model, id_cve, id_capec)
 VALUES 
-('IMSA-1.1', 'Attaque DoS via BLE-5.2 sur Temp-IoT-001 exploitant CVE-2024-3332 et CAPEC-153.', 'Élevé', 'Élevé', TRUE, 'MSA-1', 'CVE-2024-3332', 'CAPEC-153'),
-('IMSA-2.1', 'Exploitation de mots de passe codés en dur sur Cam-IoT-003 utilisant CVE-2023-4567 et CAPEC-242.', 'Moyenne', 'Moyen', TRUE, 'MSA-2', 'CVE-2023-4567', 'CAPEC-242'),
-('IMSA-3.1', 'Dépassement de tampon sur Therm-IoT-005', 'Élevée', 'Élevé', TRUE, 'MSA-4', 'CVE-2022-1234', 'CAPEC-21'),
-('IMSA-4.1', 'DoS sur Smoke-IoT-006 via ZigBee', 'Moyenne', 'Moyen', TRUE, 'MSA-1', 'CVE-2023-4321', 'CAPEC-360'),
-('IMSA-5.1', 'Désérialisation sur Cam-IoT-003', 'Moyenne', 'Élevé', TRUE, 'MSA-1', 'CVE-2023-4567', 'CAPEC-111'),
+('IMSA-2.1', 'Exploitation de mots de passe codés en dur sur Cam-IoT-003 utilisant CVE-2023-4567 et CAPEC-242.', 'Moyen', 'Moyen', TRUE, 'MSA-2', 'CVE-2023-4567', 'CAPEC-242'),
+('IMSA-3.1', 'Dépassement de tampon sur Therm-IoT-005', 'Élevé', 'Élevé', TRUE, 'MSA-4', 'CVE-2022-1234', 'CAPEC-21'),
+('IMSA-4.1', 'DoS sur Smoke-IoT-006 via ZigBee', 'Moyen', 'Moyen', TRUE, 'MSA-1', 'CVE-2023-4321', 'CAPEC-360'),
+('IMSA-5.1', 'Désérialisation sur Cam-IoT-003', 'Moyen', 'Élevé', TRUE, 'MSA-1', 'CVE-2023-4567', 'CAPEC-111'),
 ('IMSA-6.1', 'Collecte d’info via ZigBee', 'Faible', 'Faible', TRUE, 'MSA-1', 'CVE-2023-4321', 'CAPEC-272'),
-('IMSA-7.1', 'Injection XML via LoRaWAN', 'Élevée', 'Moyen', TRUE, 'MSA-1', 'CVE-2023-4321', 'CAPEC-170'),
-('IMSA-8.1', 'Mot de passe codé en dur sur Door-IoT-007', 'Élevée', 'Élevé', TRUE, 'MSA-2', 'CVE-2023-4567', 'CAPEC-242'),
-('IMSA-9.1', 'Brute force sur Cam-IoT-003', 'Moyenne', 'Élevé', TRUE, 'MSA-2', 'CVE-2023-4567', 'CAPEC-100'),
-('IMSA-10.1', 'XXE sur Smoke-IoT-006', 'Élevée', 'Élevé', TRUE, 'MSA-3', 'CVE-2023-4321', 'CAPEC-170'),
-('IMSA-11.1', 'Charge utile sur Temp-IoT-001', 'Élevée', 'Élevé', TRUE, 'MSA-1', 'CVE-2024-3332', 'CAPEC-310'),
-('IMSA-12.1', 'Épuisement ressource sur Therm-IoT-005', 'Élevée', 'Élevé', TRUE, 'MSA-1', 'CVE-2022-1234', 'CAPEC-360');
+('IMSA-7.1', 'Injection XML via LoRaWAN', 'Élevé', 'Moyen', TRUE, 'MSA-1', 'CVE-2023-4321', 'CAPEC-170'),
+('IMSA-8.1', 'Mot de passe codé en dur sur Door-IoT-007', 'Élevé', 'Élevé', TRUE, 'MSA-2', 'CVE-2023-4567', 'CAPEC-242'),
+('IMSA-9.1', 'Brute force sur Cam-IoT-003', 'Moyen', 'Élevé', TRUE, 'MSA-2', 'CVE-2023-4567', 'CAPEC-100'),
+('IMSA-10.1', 'XXE sur Smoke-IoT-006', 'Élevé', 'Élevé', TRUE, 'MSA-3', 'CVE-2023-4321', 'CAPEC-170'),
+('IMSA-11.1', 'Charge utile sur Temp-IoT-001', 'Élevé', 'Élevé', TRUE, 'MSA-1', 'CVE-2024-3332', 'CAPEC-310'),
+('IMSA-1.1', 'Charge utile sur Temp-IoT-004', 'Moyen', 'Élevé', TRUE, 'MSA-2', 'CVE-2024-4567', 'CAPEC-111');
 
-INSERT INTO scenario_attaque_reel_mitigation (id_scenario_attaque_reel, id_mitigation_potentiel)
+INSERT INTO scenario_attaque_reel_mitigation_potentiel (id_scenario_attaque_reel, id_mitigation_potentiel)
 VALUES 
 ('IMSA-3.1', 'MMP-101'),
 ('IMSA-4.1', 'MMP-113'),
@@ -217,13 +212,12 @@ VALUES
 ('IMSA-8.1', 'MMP-301'),
 ('IMSA-9.1', 'MMP-201'),
 ('IMSA-10.1', 'MMP-401'),
-('IMSA-11.1', 'MMP-113'),
-('IMSA-12.1', 'MMP-101');
+('IMSA-11.1', 'MMP-113');
 
 INSERT INTO scenario_attaque_reel_domaine_attaque (id_s_a_r, id_domaine_attaque)
 VALUES 
 ('IMSA-1.1', 'Logiciel'),
-('IMSA-2.1', 'Matériel'),
+('IMSA-2.1', 'Materiel'),
 ('IMSA-3.1', 'Logiciel'),
 ('IMSA-4.1', 'Communication'),
 ('IMSA-5.1', 'Logiciel'),
