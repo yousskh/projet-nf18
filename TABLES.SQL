@@ -57,7 +57,7 @@ BEGIN
         RETURN 'Non contraints';
     END IF;
 END;
-$$ LANGUAGE SQL;
+$$ LANGUAGE plpgsql;
 
 /*Pour appeler la fonction*/
 SELECT id, nom, calcul_contrainte(ram, cpu, conso) AS niveau_contrainte
@@ -196,7 +196,7 @@ BEGIN
 
     RETURN NEW;
 END;
-$$ LANGUAGE SQL;
+$$ LANGUAGE plpgsql;
 
 
 CREATE TRIGGER check_domaine_min_1
