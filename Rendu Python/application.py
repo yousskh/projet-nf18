@@ -29,7 +29,7 @@ def main():
             while repInsertion < 1 or repInsertion > 2:
                 print("Veuillez entrer un numero correct.")
                 repInsertion = int(input("Votre choix : "))
-            insererDispositifIoTouProtocole(cur, repInsertion)
+            insererDispositifIoTouProtocole(conn, repInsertion)
 
 
         ## Si l'utilisateur choisit l'option Modification
@@ -103,3 +103,4 @@ def main():
 
 
 
+main()

@@ -1,6 +1,5 @@
 def AfficheMenuPrincipal():
     """Affichage du menu principal"""
-    print("Plateforme de streaming\n")
     print("""Affichage et modification de la base de données
     \n1. Insertion\n2. Modification\n3. Suppression\n4. Affichage\n\n REQUETES
     \n5. Composants IoT avec le plus grand nombre de CVE\n6. Protocoles IoT associés au plus grand nombre de scénario d'attaque\n
@@ -10,7 +9,7 @@ def AfficheMenuPrincipal():
 def MenuInsertion():
     """Insertion de données"""
     print("Insertion de données")
-    print("""\n1. dispositif_iot\n2. protocole_de_com\n""")
+    print("""\n1. protocole_de_com\n2. dispositif_iot\n""")
 
 
 def MenuModification():

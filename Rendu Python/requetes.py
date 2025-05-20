@@ -32,7 +32,7 @@ def protocoleIoT_Attaque():
         AND cve.id_cwe = cwe.id
         GROUP BY protocole_de_com.id 
     ) protocoles
-    GROUP BY id
+    GROUP BY id, num
     ORDER BY num
     """
     curseur.execute(sql)
@@ -42,12 +42,12 @@ def protocoleIoT_Attaque():
 
 def CAPEC_ScenarioReel():
     sql = """
-    SELECT id, nom 
+    SELECT capec.id, nom 
     FROM capec
-    JOIN scenario_attaque_reel ON scenario_attaque_reel.id_capec = capec.id.capec 
+    JOIN scenario_attaque_reel ON scenario_attaque_reel.id_capec = capec.id
     JOIN cve ON scenario_attaque_reel.id_cve = cve.id 
     WHERE cve.cvss > 8 
-    GROUP BY capec.nom 
+    GROUP BY capec.id, capec.nom 
     ORDER BY COUNT(*) DESC
     LIMIT 3;
     """

@@ -1,4 +1,5 @@
 
+
 INSERT INTO cwe (id,description,nom) VALUES
 ('CWE-79','Failure to neutralize inputs leading to script injection','Cross-site Scripting'),
 ('CWE-89','Improper sanitisation leading to SQL injection','SQL Injection'),
@@ -111,6 +112,8 @@ INSERT INTO scenario_attaque_model (id,description,id_cwe,id_capec) VALUES
 ('SAM-9','Model of HTTP request smuggling','CWE-400','CAPEC-203'),
 ('SAM-10','Model of use-after-free exploitation path','CWE-416','CAPEC-633');
 
+BEGIN;
+
 INSERT INTO scenario_attaque_reel (
     id,description,proba_de_real,severite,statut,
     id_scenario_attaque_model,id_cve,id_capec,
@@ -137,6 +140,8 @@ INSERT INTO scenario_attaque_reel_domaine_attaque (id_s_a_r,id_domaine_attaque) 
 ('SAR-8','Communication'),   
 ('SAR-9','Materiel'),       
 ('SAR-10','Ingenierie sociale'); 
+
+COMMIT;
 
 INSERT INTO dispositif_iot_cve (id_dispositif_iot,id_cve) VALUES
 ('IOT-1','CVE-2025-10001'),('IOT-2','CVE-2024-12345'),('IOT-3','CVE-2023-5678'),
