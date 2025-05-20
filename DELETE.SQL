@@ -31,7 +31,7 @@ DROP TABLE IF EXISTS cwe;
 -- Supprimer les types ENUM
 DROP TYPE IF EXISTS niv_enum;
 DROP TYPE IF EXISTS competence_enum;
-DROP TYPE IF EXISTS statue_enum;
+DROP TYPE IF EXISTS status_enum;
 DROP TYPE IF EXISTS relation_enum;
 DROP TYPE IF EXISTS portee_enum;
 DROP TYPE IF EXISTS domaine_enum;
