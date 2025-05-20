@@ -68,6 +68,7 @@ INSERT INTO domaine_attaque (type) VALUES
 ('Logiciel'),
 ('Materiel'),
 ('Communication'),
+('Chaine dalimentation'),
 ('Ingenierie sociale'),
 ('Securite physique');
 
