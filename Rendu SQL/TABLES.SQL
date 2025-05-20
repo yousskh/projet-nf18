@@ -199,7 +199,8 @@ END;
 $$ LANGUAGE plpgsql;
 
 
-CREATE TRIGGER check_domaine_min_1
+CREATE CONSTRAINT TRIGGER check_domaine_min_1
 AFTER INSERT ON scenario_attaque_reel
+DEFERRABLE INITIALLY DEFERRED
 FOR EACH ROW
 EXECUTE FUNCTION check_domaine();

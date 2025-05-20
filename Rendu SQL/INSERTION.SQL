@@ -111,7 +111,6 @@ INSERT INTO scenario_attaque_model (id,description,id_cwe,id_capec) VALUES
 ('SAM-9','Model of HTTP request smuggling','CWE-400','CAPEC-203'),
 ('SAM-10','Model of use-after-free exploitation path','CWE-416','CAPEC-633');
 
-
 INSERT INTO scenario_attaque_reel (
     id,description,proba_de_real,severite,statut,
     id_scenario_attaque_model,id_cve,id_capec,
@@ -127,6 +126,17 @@ INSERT INTO scenario_attaque_reel (
 ('SAR-9','Request smuggling detected on medical wearable','Faible','Moyen',FALSE,'SAM-9','CVE-2022-65432','CAPEC-203','IOT-9','UWB','1.1'),
 ('SAR-10','Use-after-free exploited in autonomous drone','Élevé','Élevé',TRUE,'SAM-10','CVE-2021-88888','CAPEC-633','IOT-10','Z-Wave','700');
 
+INSERT INTO scenario_attaque_reel_domaine_attaque (id_s_a_r,id_domaine_attaque) VALUES
+('SAR-1','Logiciel'),
+('SAR-2','Logiciel'),
+('SAR-3','Materiel'),
+('SAR-4','Communication'),
+('SAR-5','Communication'),
+('SAR-6','Materiel'),       
+('SAR-7','Logiciel'),        
+('SAR-8','Communication'),   
+('SAR-9','Materiel'),       
+('SAR-10','Ingenierie sociale'); 
 
 INSERT INTO dispositif_iot_cve (id_dispositif_iot,id_cve) VALUES
 ('IOT-1','CVE-2025-10001'),('IOT-2','CVE-2024-12345'),('IOT-3','CVE-2023-5678'),
@@ -171,15 +181,3 @@ INSERT INTO capec_cwe (id_capec,id_cwe) VALUES
 INSERT INTO scenario_attaque_reel_mitigation_potentiel (id_scenario_attaque_reel,id_mitigation_potentiel) VALUES
 ('SAR-1','MIT-1'),('SAR-2','MIT-2'),('SAR-3','MIT-3'),('SAR-4','MIT-4'),('SAR-5','MIT-5'),
 ('SAR-6','MIT-6'),('SAR-7','MIT-7'),('SAR-8','MIT-8'),('SAR-9','MIT-9'),('SAR-10','MIT-10');
-
-INSERT INTO scenario_attaque_reel_domaine_attaque (id_s_a_r,id_domaine_attaque) VALUES
-('SAR-1','Logiciel'),
-('SAR-2','Logiciel'),
-('SAR-3','Materiel'),
-('SAR-4','Communication'),
-('SAR-5','Communication'),
-('SAR-6','Materiel'),       
-('SAR-7','Logiciel'),        
-('SAR-8','Communication'),   
-('SAR-9','Materiel'),       
-('SAR-10','Ingenierie sociale'); 
