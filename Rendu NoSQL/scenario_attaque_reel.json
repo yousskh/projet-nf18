@@ -1,0 +1,7 @@
+{
+    "id": "SAR-1",
+    "description": "Observed XSS on smart bulb mobile app",
+    "proba_de_real": "Élevé",
+    "severite": "Moyen",
+    "statut": "TRUE"
+}

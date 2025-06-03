@@ -1,0 +1,7 @@
+{
+    "id":"CAPEC-242",
+    "description": "Pattern describing stored XSS attacks",
+    "nom": "Stored XSS",
+    "competence_attaque": "Intermédiaire",
+    "ressource": "Moyen"
+}

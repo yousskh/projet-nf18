@@ -1,0 +1,8 @@
+{
+    "id": "IOT-1",
+    "nom": "Smart Bulb",
+    "fabricant": "BrightHome",
+    "ram": 64,
+    "cpu": 8,
+    "conso": 0.08
+}

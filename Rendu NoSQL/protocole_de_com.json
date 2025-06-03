@@ -1,0 +1,9 @@
+{
+    "id": "BLE",
+    "version": "5.0",
+    "type_chiffre": "AES-CCM",
+    "debit": 2.00,
+    "freq": 2.4,
+    "bande_passante": 2.0,
+    "portee":"Courte"
+}

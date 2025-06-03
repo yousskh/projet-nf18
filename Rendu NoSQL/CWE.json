@@ -1,0 +1,5 @@
+{
+        "id": "CWE-79",
+        "description": "Failure to neutralize inputs leading to script injection",
+        "nom": "Cross-site Scripting"
+}
