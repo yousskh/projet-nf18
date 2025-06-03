@@ -1,0 +1,8 @@
+{
+    "CVE-2023-1234": {
+        "id": "CVE-2023-1234",
+        "description": "A vulnerability in the NoSQL database that allows for unauthorized data access.",
+        "niveau_de_severite": "Moyen",
+        "date_publi": "2023-10-01",
+        "cvss": "3.1"
+}
