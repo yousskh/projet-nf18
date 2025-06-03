@@ -1,0 +1,20 @@
+{
+    "id": "CWE-79",
+    "description": "Failure to neutralize inputs leading to script injection",
+    "nom": "Cross-site Scripting",
+    "typerelation": 
+    [
+        {
+            "id_cwe2":"CWE-80",
+            "relation_entre_cwe":"Peerof"
+        }
+    ],
+    "plateforme": 
+    [
+        {
+        "id": "PLT-1",
+        "description": "Embedded Linux on ARMv7",
+        "language_prog": "C"
+        }
+    ]
+}

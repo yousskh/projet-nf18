@@ -1,0 +1,9 @@
+{
+    "id":"CAPEC-242",
+    "description": "Pattern describing stored XSS attacks",
+    "nom": "Stored XSS",
+    "competence_attaque": "Intermédiaire",
+    "ressource": "Moyen",
+    "cwe": ["CWE-79"],
+    "cve": ["CVE-2025-10001"]
+}

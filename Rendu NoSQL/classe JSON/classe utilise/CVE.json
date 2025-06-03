@@ -1,0 +1,9 @@
+{
+        "id": "CVE-2025-10001",
+        "description": "XSS in IoT bulb web interface",
+        "date_publi": "2025-02-10",
+        "niveau_de_severite": "Moyen",
+        "cvss": 6.5,
+        "statut_mitigation": "Correctif publié",
+        "ref_ext": "'https://nvd.nist.gov/vuln/detail/CVE-2025-10001"
+}
