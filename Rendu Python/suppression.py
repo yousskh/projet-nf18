@@ -1,72 +1,30 @@
+from requetes import *
+
+
 def supprimerDispositifIoT(conn):
     # Afficher la liste des genres musicaux disponibles
     cursor = conn.cursor()
-    cursor.execute("SELECT id, nom FROM GenreMusical")
-    genres = cursor.fetchall()
-    print("Genres musicaux disponibles :")
-    for genre in genres:
-        print(f"{genre[0]}. {genre[1]}")
-
-    # Demander à l'utilisateur de sélectionner le genre musical à supprimer
-    choix_genre = input("Entrez le numéro du genre musical à supprimer : ")
-
-    # Vérifier si le genre sélectionné existe
-    if not any(choix_genre == str(genre[0]) for genre in genres):
-        print("Numéro de genre invalide.")
-        return
-
-    # Vérifier si le genre musical est référencé dans d'autres tables
-    cursor.execute(f"SELECT COUNT(*) FROM liste_genres_musicaux WHERE genre_id='{choix_genre}'")
-    nb_liste = cursor.fetchone()[0]
-    cursor.execute(f"SELECT COUNT(*) FROM Artiste WHERE genre_artiste='{choix_genre}'")
-    nb_artiste = cursor.fetchone()[0]
-    cursor.execute(f"SELECT COUNT(*) FROM Chansons WHERE genre_id='{choix_genre}'")
-    nb_chansons = cursor.fetchone()[0]
-    nb_ref = nb_liste + nb_artiste + nb_chansons
-
-    if nb_ref > 0:
-        # Si le genre musical est référencé, demander à l'utilisateur de confirmer la suppression en cascade
-        confirmation = input("Ce genre musical est référencé dans d'autres tables. Voulez-vous supprimer en cascade ? (O/N) : ")
-        if confirmation.upper() != 'O':
-            print("Suppression annulée")
-            return
-        # Supprimer les références dans d'autres tables
-        cursor.execute(f"DELETE FROM liste_genres_musicaux WHERE genre_id='{choix_genre}'")
-        cursor.execute(f"DELETE FROM Artiste WHERE genre_artiste='{choix_genre}'")
-        cursor.execute(f"DELETE FROM Chansons WHERE genre='{choix_genre}'")
-
-    # Supprimer le genre musical de la table GenreMusical
-    cursor.execute(f"DELETE FROM GenreMusical WHERE id='{choix_genre}'")
-    conn.commit()
-
-    print("Genre musical supprimé avec succès")
-
-
-def supprimerProtocole_de_com(conn):
-    # Afficher la liste des utilisateurs disponibles
-    cursor = conn.cursor()
-    cursor.execute("SELECT id FROM Utilisateurs")
-    users = cursor.fetchall()
-    print("Utilisateurs disponibles :")
-    for u in users:
-        print(f"{u[0]}")
+    dispositifs = getDispositifIoT()
+    print("Dispositifs IoT disponibles :")
+    for dispositif in dispositifs:
+        print(dispositif)
 
     # Demander à l'utilisateur de sélectionner l'utilisateur à supprimer
-    choix_user = input("Entrez l'id que vous souhaitez supprimer: ")
+    choix_dispositif = input("Entrez l'id que vous souhaitez supprimer: ")
 
     # Vérifier si l'utilisateur sélectionné existe
-    if not any(choix_user == str(u[0]) for u in users):
-        print("Numéro d'utilisateur invalide")
+    if not any(choix_dispositif == str(u[0]) for u in dispositifs):
+        print("Numéro de dispositif invalide")
         return
 
     # Vérifier si l'utilisateur est référencé dans d'autres tables
-    cursor.execute(f"SELECT COUNT(*) FROM Ami WHERE ami_id='{choix_user}'")
+    cursor.execute(f"SELECT COUNT(*) FROM Ami WHERE ami_id='{choix_dispositif}'")
     nb_ami = cursor.fetchone()[0]
-    cursor.execute(f"SELECT COUNT(*) FROM liste_genres_musicaux WHERE user_id='{choix_user}'")
+    cursor.execute(f"SELECT COUNT(*) FROM liste_genres_musicaux WHERE user_id='{choix_dispositif}'")
     nb_liste = cursor.fetchone()[0]
-    cursor.execute(f"SELECT COUNT(*) FROM Historique WHERE user='{choix_user}'")
+    cursor.execute(f"SELECT COUNT(*) FROM Historique WHERE user='{choix_dispositif}'")
     nb_historique = cursor.fetchone()[0]
-    cursor.execute(f"SELECT COUNT(*) FROM Playlist WHERE createur='{choix_user}'")
+    cursor.execute(f"SELECT COUNT(*) FROM Playlist WHERE createur='{choix_dispositif}'")
     nb_playlist = cursor.fetchone()[0]
     nb_ref = nb_liste + nb_ami + nb_historique + nb_playlist
 
@@ -77,9 +35,9 @@ def supprimerProtocole_de_com(conn):
             print("Suppression annulée")
             return
         # Supprimer les références dans d'autres tables
-        cursor.execute(f"DELETE FROM Ami WHERE ami_id='{choix_user}'")
-        cursor.execute(f"DELETE FROM liste_genres_musicaux WHERE user_id='{choix_user}'")
-        cursor.execute(f"DELETE FROM Historique WHERE user='{choix_user}'")
+        cursor.execute(f"DELETE FROM Ami WHERE ami_id='{choix_dispositif}'")
+        cursor.execute(f"DELETE FROM liste_genres_musicaux WHERE user_id='{choix_dispositif}'")
+        cursor.execute(f"DELETE FROM Historique WHERE user='{choix_dispositif}'")
         cursor.execute("""
             DELETE FROM est_dans_playlist_chanson 
             WHERE id_playlist IN (
@@ -87,21 +45,21 @@ def supprimerProtocole_de_com(conn):
                 FROM Playlist 
                 WHERE createur=?
             )
-        """, (choix_user,))
+        """, (choix_dispositif,))
         cursor.execute(f"""
                     DELETE FROM est_dans_playlist_album 
                     WHERE id_playlist IN (
                         SELECT id 
                         FROM Playlist 
-                        WHERE createur='{choix_user}'
+                        WHERE createur='{choix_dispositif}'
                     )
                 """)
-        cursor.execute(f"DELETE FROM Playlist WHERE createur='{choix_user}'")
+        cursor.execute(f"DELETE FROM Playlist WHERE createur='{choix_dispositif}'")
 
-    cursor.execute(f"DELETE FROM Utilisateurs WHERE id='{choix_user}'")
+    cursor.execute(f"DELETE FROM Utilisateurs WHERE id='{choix_dispositif}'")
     conn.commit()
 
-    print("Utilisateur supprimé avec succès")
+    print("Dispositif supprimé avec succès")
 
 
 def supprimer_editeur(conn):
