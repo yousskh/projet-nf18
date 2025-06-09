@@ -7,7 +7,7 @@ CREATE TYPE status_enum     AS ENUM ('Non disponible',
                                      'Correctif publié');
                                      
 -- 1) Table CWE avec imbrication des plateformes applicables (relation *–*)
-CREATE TABLE cwe (
+CREATE TABLE CWE (
     id          VARCHAR(100) PRIMARY KEY,
     description TEXT,
     nom         VARCHAR(100) NOT NULL,
@@ -16,7 +16,7 @@ CREATE TABLE cwe (
 );
 
 -- 2) Table CVE (inchangée concernant la relation avec CWE, toujours JSON pour id_cwe)
-CREATE TABLE cve (
+CREATE TABLE CVE (
     id                 VARCHAR(100) PRIMARY KEY,
     description        TEXT,
     date_publi         DATE        NOT NULL,
@@ -28,10 +28,24 @@ CREATE TABLE cve (
 );
 
 -- 3) Table CAPEC (pas de changement ici)
-CREATE TABLE capec (
+CREATE TABLE CAPEC (
     id                 VARCHAR(100)      PRIMARY KEY,
     description        TEXT,
     nom                VARCHAR(100)      NOT NULL,
     competence_attaque competence_enum    NOT NULL,
     ressource          niv_enum          NOT NULL
 );
+
+-- pas de changement pour les tables de relations
+CREATE TABLE capec_cve (
+    id_capec VARCHAR(100) NOT NULL REFERENCES capec(id),
+    id_cve   VARCHAR(100) NOT NULL REFERENCES cve(id),
+    PRIMARY KEY (id_capec, id_cve)
+);
+
+CREATE TABLE capec_cwe (
+    id_capec VARCHAR(100) NOT NULL REFERENCES capec(id),
+    id_cwe   VARCHAR(100) NOT NULL REFERENCES cwe(id),
+    PRIMARY KEY (id_capec, id_cwe)
+);
+
