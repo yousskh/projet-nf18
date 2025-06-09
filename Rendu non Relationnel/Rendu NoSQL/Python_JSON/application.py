@@ -100,11 +100,11 @@ def main():
                 print("Erreur de saisie.")
 
         elif reponse == 5:
-            composantIoT_CVE()
+            CWE_relations()
         elif reponse == 6:
-            protocoleIoT_Attaque()
+            CWE_plateformes_vulnerables()
         elif reponse == 7:
-            CAPEC_ScenarioReel()
+            CVE_score_plusieurs_CWE()
 
         ## Quitter
         elif reponse == 8:

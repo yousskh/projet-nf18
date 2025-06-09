@@ -1,8 +1,12 @@
 def AfficheMenuPrincipal():
     """Affichage du menu principal"""
-    print("""Affichage et modification de la base de données
-    \n1. Insertion\n2. Modification\n3. Suppression\n4. Affichage\n\n REQUETES
-    \n5. Requete 1\n6. Requete 2\n7. Requete 3\n8. Quitter\n""")
+    print("""\n\n---------------\nAffichage et modification de la base de données
+    \n1. Insertion\n2. Modification\n3. Suppression\n4. Affichage
+    \nREQUETES
+    \n5. Classement des CWE avec le plus de relations
+6. Classement des platformes les plus vulnérables selon les CWE qui les affectent
+7. Classement du score CVSS des CVE avec plusieurs CWE
+8. Quitter""")
 
 
 def MenuInsertion():
