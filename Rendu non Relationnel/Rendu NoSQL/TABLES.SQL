@@ -24,7 +24,7 @@ CREATE TABLE CVE (
     cvss               FLOAT       NOT NULL CHECK (cvss > 0 AND cvss < 10),
     statut_mitigation  status_enum NOT NULL,
     ref_ext            TEXT        NOT NULL,
-    id_cwe             JSON        NOT NULL   /* JSON contenant l’identifiant (ou un tableau d’identifiants) CWE associés */
+    cwe                JSON        NOT NULL   /* JSON contenant l’identifiant (ou un tableau d’identifiants) CWE associés */
 );
 
 -- 3) Table CAPEC (pas de changement ici)
@@ -32,20 +32,8 @@ CREATE TABLE CAPEC (
     id                 VARCHAR(100)      PRIMARY KEY,
     description        TEXT,
     nom                VARCHAR(100)      NOT NULL,
-    competence_attaque competence_enum    NOT NULL,
-    ressource          niv_enum          NOT NULL
+    competence_attaque competence_enum   NOT NULL,
+    ressource          niv_enum          NOT NULL,
+    cwe                JSON              NOT NULL,
+    cve                JSON              NOT NULL 
 );
-
--- pas de changement pour les tables de relations
-CREATE TABLE capec_cve (
-    id_capec VARCHAR(100) NOT NULL REFERENCES capec(id),
-    id_cve   VARCHAR(100) NOT NULL REFERENCES cve(id),
-    PRIMARY KEY (id_capec, id_cve)
-);
-
-CREATE TABLE capec_cwe (
-    id_capec VARCHAR(100) NOT NULL REFERENCES capec(id),
-    id_cwe   VARCHAR(100) NOT NULL REFERENCES cwe(id),
-    PRIMARY KEY (id_capec, id_cwe)
-);
-
