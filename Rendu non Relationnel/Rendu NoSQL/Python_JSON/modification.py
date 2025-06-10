@@ -3,7 +3,6 @@ from datetime import datetime
 from affichage import *
 from requetes import *
 
-
 def saisir_date():
     """Fonction pour saisir une date avec validation"""
     while True:
@@ -31,11 +30,10 @@ def saisir_date():
                 return date_obj.strftime('%Y-%m-%d')
 
             else:
-                print("Format de date invalide")
+                print(" Format de date invalide")
 
         except ValueError:
-            print("Date invalide. Vérifiez le format et les valeurs")
-
+            print(" Date invalide. Vérifiez le format et les valeurs")
 
 def saisir_enum_value(field_name, valid_values, current_value=None):
     """Fonction pour saisir une valeur d'énumération avec validation"""
@@ -64,17 +62,16 @@ def saisir_enum_value(field_name, valid_values, current_value=None):
                 return choice
 
             else:
-                print(f"Valeur invalide. Choisissez parmi : {', '.join(valid_values)}")
+                print(f" Valeur invalide. Choisissez parmi : {', '.join(valid_values)}")
 
         except ValueError:
-            print("Entrée invalide")
-
+            print(" Entrée invalide")
 
 def saisir_cvss(current_value=None):
     """Fonction pour saisir le score CVSS avec validation"""
     while True:
         try:
-            prompt = f"\n Score CVSS (0.0 - 10.0)"
+            prompt = f"\n🎯 Score CVSS (0.1 - 9.9)"
             if current_value:
                 prompt += f" [actuel: {current_value}]"
             prompt += " : "
@@ -86,13 +83,12 @@ def saisir_cvss(current_value=None):
                 return None
 
             cvss = float(cvss_input)
-            if 0.0 <= cvss <= 10.0:
+            if 0.0 < cvss < 10.0:
                 return cvss
             else:
-                print(" Le score CVSS doit être entre 0.0 et 10.0")
+                print(" Le score CVSS doit être entre 0.1 et 9.9")
         except ValueError:
             print(" Veuillez entrer un nombre décimal valide")
-
 
 def saisir_champ_optionnel(field_name, current_value=None):
     """Fonction pour saisir un champ optionnel"""
@@ -103,7 +99,6 @@ def saisir_champ_optionnel(field_name, current_value=None):
 
     value = input(prompt).strip()
     return value if value else None
-
 
 def saisir_json_optionnel(field_name, current_value=None):
     """Fonction pour saisir un champ JSON optionnel"""
@@ -127,7 +122,6 @@ def saisir_json_optionnel(field_name, current_value=None):
             print(" Format JSON invalide")
             continue
 
-
 def choisir_entite(curseur, table_name, field_name="ID"):
     """Fonction pour choisir une entité existante"""
     print(f"\n📋 {table_name.upper()} existants :")
@@ -147,7 +141,6 @@ def choisir_entite(curseur, table_name, field_name="ID"):
         else:
             print(f" Ce {table_name.upper()} n'existe pas")
 
-
 def modifierCWE(conn, curseur):
     """Modification d'un CWE avec validation"""
     print("*** Modification d'un CWE ***")
@@ -160,8 +153,8 @@ def modifierCWE(conn, curseur):
     current = curseur.fetchone()
     current_desc, current_nom, current_relations, current_plateformes = current
 
-    print(f"\n Modification du CWE {cwe_id}")
-    print(" Appuyez sur Entrée pour garder la valeur actuelle")
+    print(f"\n🔧 Modification du CWE {cwe_id}")
+    print("💡 Appuyez sur Entrée pour garder la valeur actuelle")
 
     # Saisie des nouveaux valeurs
     description = saisir_champ_optionnel("Description", current_desc)
@@ -201,7 +194,6 @@ def modifierCWE(conn, curseur):
         conn.rollback()
         print(f" Erreur lors de la mise à jour : {e}")
 
-
 def modifierCAPEC(conn, curseur):
     """Modification d'un CAPEC avec validation"""
     print("*** Modification d'un CAPEC ***")
@@ -214,18 +206,20 @@ def modifierCAPEC(conn, curseur):
     capec_id = choisir_entite(curseur, "CAPEC")
 
     # Récupérer les valeurs actuelles
-    curseur.execute("SELECT description, nom, competence_attaque, ressource FROM CAPEC WHERE id = %s", (capec_id,))
+    curseur.execute("SELECT description, nom, competence_attaque, ressource, cwe, cve FROM CAPEC WHERE id = %s", (capec_id,))
     current = curseur.fetchone()
-    current_desc, current_nom, current_comp, current_ress = current
+    current_desc, current_nom, current_comp, current_ress, current_cwe, current_cve = current
 
     print(f"\n Modification du CAPEC {capec_id}")
-    print("Appuyez sur Entrée pour garder la valeur actuelle")
+    print(" Appuyez sur Entrée pour garder la valeur actuelle")
 
     # Saisie des nouveaux valeurs
     description = saisir_champ_optionnel("Description", current_desc)
     nom = saisir_champ_optionnel("Nom", current_nom)
     competence_attaque = saisir_enum_value("Compétence d'attaque", competences, current_comp)
     ressource = saisir_enum_value("Ressource", ressources, current_ress)
+    cwe = saisir_json_optionnel("CWE associés", current_cwe)
+    cve = saisir_json_optionnel("CVE associés", current_cve)
 
     # Construire la requête dynamiquement
     updates = []
@@ -243,9 +237,15 @@ def modifierCAPEC(conn, curseur):
     if ressource is not None:
         updates.append("ressource = %s")
         values.append(ressource)
+    if cwe is not None:
+        updates.append("cwe = %s")
+        values.append(cwe)
+    if cve is not None:
+        updates.append("cve = %s")
+        values.append(cve)
 
     if not updates:
-        print("Aucune modification effectuée")
+        print(" Aucune modification effectuée")
         return
 
     values.append(capec_id)
@@ -254,11 +254,10 @@ def modifierCAPEC(conn, curseur):
     try:
         curseur.execute(sql, values)
         conn.commit()
-        print("CAPEC mis à jour avec succès")
+        print(" CAPEC mis à jour avec succès")
     except Exception as e:
         conn.rollback()
-        print(f"Erreur lors de la mise à jour : {e}")
-
+        print(f" Erreur lors de la mise à jour : {e}")
 
 def modifierCVE(conn, curseur):
     """Modification d'un CVE avec validation"""
@@ -273,13 +272,13 @@ def modifierCVE(conn, curseur):
 
     # Récupérer les valeurs actuelles
     curseur.execute(
-        "SELECT description, date_publi, niveau_de_severite, cvss, statut_mitigation, ref_ext, id_cwe FROM CVE WHERE id = %s",
+        "SELECT description, date_publi, niveau_de_severite, cvss, statut_mitigation, ref_ext, cwe FROM CVE WHERE id = %s",
         (cve_id,))
     current = curseur.fetchone()
     current_desc, current_date, current_niveau, current_cvss, current_statut, current_ref, current_cwe = current
 
-    print(f"\n🔧 Modification du CVE {cve_id}")
-    print("💡 Appuyez sur Entrée pour garder la valeur actuelle")
+    print(f"\n Modification du CVE {cve_id}")
+    print(" Appuyez sur Entrée pour garder la valeur actuelle")
 
     # Saisie des nouveaux valeurs
     description = saisir_champ_optionnel("Description", current_desc)
@@ -288,7 +287,7 @@ def modifierCVE(conn, curseur):
     cvss = saisir_cvss(current_cvss)
     statut_mitigation = saisir_enum_value("Statut de mitigation", statuts, current_statut)
     ref_ext = saisir_champ_optionnel("Référence externe", current_ref)
-    id_cwe = saisir_json_optionnel("ID CWE", current_cwe)
+    cwe = saisir_json_optionnel("CWE associés", current_cwe)
 
     # Construire la requête dynamiquement
     updates = []
@@ -312,12 +311,12 @@ def modifierCVE(conn, curseur):
     if ref_ext is not None:
         updates.append("ref_ext = %s")
         values.append(ref_ext)
-    if id_cwe is not None:
-        updates.append("id_cwe = %s")
-        values.append(id_cwe)
+    if cwe is not None:
+        updates.append("cwe = %s")
+        values.append(cwe)
 
     if not updates:
-        print("ℹ️ Aucune modification effectuée")
+        print("️ Aucune modification effectuée")
         return
 
     values.append(cve_id)
@@ -326,7 +325,7 @@ def modifierCVE(conn, curseur):
     try:
         curseur.execute(sql, values)
         conn.commit()
-        print("CVE mis à jour avec succès")
+        print(" CVE mis à jour avec succès")
     except Exception as e:
         conn.rollback()
-        print(f"Erreur lors de la mise à jour : {e}")
+        print(f" Erreur lors de la mise à jour : {e}")
