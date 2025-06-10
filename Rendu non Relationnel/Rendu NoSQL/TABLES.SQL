@@ -34,6 +34,6 @@ CREATE TABLE CAPEC (
     nom                VARCHAR(100)      NOT NULL,
     competence_attaque competence_enum   NOT NULL,
     ressource          niv_enum          NOT NULL,
-    cwe                JSON              NOT NULL,
-    cve                JSON              NOT NULL 
+    cwe                JSON              NOT NULL, /* JSON contenant l’identifiant (ou un tableau d’identifiants) CWE associés */
+    cve                JSON              NOT NULL  /* JSON contenant l’identifiant (ou un tableau d’identifiants) CVE associés */
 );
