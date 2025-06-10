@@ -1,3 +1,4 @@
+
 import json
 from datetime import datetime
 
@@ -14,21 +15,22 @@ columns = {
         "id": "str",
         "description": "str",
         "nom": "str",
-        "competence_attaque": "str",
-        "ressource": "str",
+        "competence_attaque": "enum",
+        "ressource": "enum",
+        "cwe": "JSON",
+        "cve": "JSON",
     },
     3: {
         "id": "str",
         "description": "str",
         "date_publi": "date",
-        "niveau_de_severite": "str",
+        "niveau_de_severite": "enum",
         "cvss": "float",
-        "statut_mitigation": "str",
+        "statut_mitigation": "enum",
         "ref_ext": "str",
-        "id_cwe": "JSON"
+        "cwe": "JSON"
     }
 }
-
 
 def saisir_date():
     """Fonction pour saisir une date avec validation"""
@@ -57,7 +59,6 @@ def saisir_date():
         except ValueError:
             print(" Date invalide. Vérifiez le format et les valeurs")
 
-
 def saisir_enum_value(field_name, valid_values):
     """Fonction pour saisir une valeur d'énumération avec validation"""
     while True:
@@ -83,19 +84,17 @@ def saisir_enum_value(field_name, valid_values):
         except ValueError:
             print(" Entrée invalide")
 
-
 def saisir_cvss():
     """Fonction pour saisir le score CVSS avec validation"""
     while True:
         try:
-            cvss = float(input("\n🎯 Score CVSS (0.0 - 10.0) : "))
-            if 0.0 <= cvss <= 10.0:
+            cvss = float(input("\n Score CVSS (0.1 - 9.9) : "))
+            if 0.0 < cvss < 10.0:
                 return cvss
             else:
-                print(" Le score CVSS doit être entre 0.0 et 10.0")
+                print(" Le score CVSS doit être entre 0.1 et 9.9")
         except ValueError:
             print(" Veuillez entrer un nombre décimal valide")
-
 
 def saisir_relations_cwe():
     """Fonction pour saisir les relations CWE de manière guidée"""
@@ -113,7 +112,6 @@ def saisir_relations_cwe():
         continuer = reponse == 'o' or reponse == 'oui'
 
     return json.dumps(relations)
-
 
 def saisir_plateformes_cwe():
     """Fonction pour saisir les plateformes de manière guidée"""
@@ -133,9 +131,8 @@ def saisir_plateformes_cwe():
 
     return json.dumps(plateformes)
 
-
-def saisir_id_cwe_cve():
-    """Fonction pour saisir les IDs CWE pour CVE"""
+def saisir_ids_cwe():
+    """Fonction pour saisir les IDs CWE"""
     print("\n=== Saisie des IDs CWE associés ===")
 
     ids_cwe = []
@@ -149,6 +146,20 @@ def saisir_id_cwe_cve():
 
     return json.dumps(ids_cwe)
 
+def saisir_ids_cve():
+    """Fonction pour saisir les IDs CVE pour CAPEC"""
+    print("\n=== Saisie des IDs CVE associés ===")
+
+    ids_cve = []
+    continuer = True
+    while continuer:
+        id_cve = input("ID CVE associé : ")
+        ids_cve.append(id_cve)
+
+        reponse = input("Ajouter un autre ID CVE ? (o/n) : ").lower()
+        continuer = reponse == 'o' or reponse == 'oui'
+
+    return json.dumps(ids_cve)
 
 def insererMenace(conn, table):
     columns_names = []
@@ -156,7 +167,7 @@ def insererMenace(conn, table):
 
     cursor = conn.cursor()
 
-    # Valeurs d'énumération définies
+    # Valeurs d'énumération définies selon le nouveau schéma
     niveaux_severite = ['Faible', 'Moyen', 'Élevé']
     competences = ['Débutant', 'Intermédiaire', 'Avancé']
     ressources = ['Faible', 'Moyen', 'Élevé']
@@ -170,8 +181,12 @@ def insererMenace(conn, table):
                 value = saisir_relations_cwe()
             elif column == "plateformes" and table == 1:  # CWE plateformes
                 value = saisir_plateformes_cwe()
-            elif column == "id_cwe" and table == 3:  # CVE id_cwe
-                value = saisir_id_cwe_cve()
+            elif column == "cwe" and table == 2:  # CAPEC cwe
+                value = saisir_ids_cwe()
+            elif column == "cve" and table == 2:  # CAPEC cve
+                value = saisir_ids_cve()
+            elif column == "cwe" and table == 3:  # CVE cwe
+                value = saisir_ids_cwe()
             else:
                 # Fallback pour autres champs JSON
                 value = input(f"\nIndiquer la valeur JSON pour {column} : ")
@@ -182,17 +197,15 @@ def insererMenace(conn, table):
         elif type_name == "float" and column == "cvss":
             value = saisir_cvss()
 
-        elif column == "niveau_de_severite":
-            value = saisir_enum_value("Niveau de sévérité", niveaux_severite)
-
-        elif column == "competence_attaque":
-            value = saisir_enum_value("Compétence d'attaque", competences)
-
-        elif column == "ressource":
-            value = saisir_enum_value("Ressource", ressources)
-
-        elif column == "statut_mitigation":
-            value = saisir_enum_value("Statut de mitigation", statuts)
+        elif type_name == "enum":
+            if column == "niveau_de_severite":
+                value = saisir_enum_value("Niveau de sévérité", niveaux_severite)
+            elif column == "competence_attaque":
+                value = saisir_enum_value("Compétence d'attaque", competences)
+            elif column == "ressource":
+                value = saisir_enum_value("Ressource", ressources)
+            elif column == "statut_mitigation":
+                value = saisir_enum_value("Statut de mitigation", statuts)
 
         else:
             value = input(f"\nIndiquer la valeur pour la colonne {column} (type : {type_name}) : ")
@@ -202,12 +215,12 @@ def insererMenace(conn, table):
 
     try:
         sql = ""
-        if table == 1:
+        if table == 1:  # CWE
             sql = "INSERT INTO CWE (id, description, nom, relations, plateformes) VALUES (%s, %s, %s, %s, %s);"
-        elif table == 2:
-            sql = "INSERT INTO CAPEC (id, description, nom, competence_attaque, ressource) VALUES (%s, %s, %s, %s, %s);"
-        elif table == 3:
-            sql = "INSERT INTO CVE (id, description, date_publi, niveau_de_severite, cvss, statut_mitigation, ref_ext, id_cwe) VALUES (%s, %s, %s, %s, %s, %s, %s, %s);"
+        elif table == 2:  # CAPEC
+            sql = "INSERT INTO CAPEC (id, description, nom, competence_attaque, ressource, cwe, cve) VALUES (%s, %s, %s, %s, %s, %s, %s);"
+        elif table == 3:  # CVE
+            sql = "INSERT INTO CVE (id, description, date_publi, niveau_de_severite, cvss, statut_mitigation, ref_ext, cwe) VALUES (%s, %s, %s, %s, %s, %s, %s, %s);"
 
         cursor.execute(sql, values)
         conn.commit()
