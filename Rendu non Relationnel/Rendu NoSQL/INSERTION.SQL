@@ -51,14 +51,14 @@ INSERT INTO cve (id, description, date_publi, niveau_de_severite, cvss, statut_m
 'En cours d''investigation', 'https://example.com/CVE-2023-5678', '["CWE-20","CWE-200"]');
 
 -- Insertions pour la table CAPEC
-INSERT INTO capec (id, description, nom, competence_attaque, ressource) VALUES
+INSERT INTO capec (id, description, nom, competence_attaque, ressource, cwe, cve) VALUES
 ('CAPEC-55', 'Bypass d''authentification en contournant le mécanisme de session.', 
-'Bypass d''authentification', 'Intermédiaire', 'Moyen'),
+'Bypass d''authentification', 'Intermédiaire', 'Moyen', '["CWE-79"]', '["CVE-2023-1234"]')
 ('CAPEC-66', 'Injection SQL pour exfiltrer la base de données.', 
-'SQL Injection', 'Avancé', 'Élevé'),
+'SQL Injection', 'Avancé', 'Élevé', '["CWE-89"]', '["CVE-2023-2345"]'),
 ('CAPEC-77', 'Exploitation de XSS pour voler des cookies de session.',
-'Vol de session via XSS', 'Intermédiaire', 'Moyen'),
+'Vol de session via XSS', 'Intermédiaire', 'Moyen', '["CWE-200"]', '["CVE-2023-3456"]'),
 ('CAPEC-88', 'Utilisation d''une mauvaise configuration pour exposer des fichiers sensibles.', 
-'Exposition de fichiers', 'Débutant', 'Faible'),
+'Exposition de fichiers', 'Débutant', 'Faible', '["CWE-119"]', '["CVE-2023-4567"]'),
 ('CAPEC-99', 'Débordement de tampon pour exécution de code arbitraire.', 
-'Buffer Overflow Exploitation', 'Avancé', 'Élevé');
+'Buffer Overflow Exploitation', 'Avancé', 'Élevé', '["CWE-20"]', '["CVE-2023-5678"]');
