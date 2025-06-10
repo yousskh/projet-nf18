@@ -38,7 +38,7 @@ INSERT INTO cwe (id, description, nom, relations, plateformes) VALUES
 
 
 -- Insertions pour la table CVE
-INSERT INTO cve (id, description, date_publi, niveau_de_severite, cvss, statut_mitigation, ref_ext, id_cwe) VALUES
+INSERT INTO cve (id, description, date_publi, niveau_de_severite, cvss, statut_mitigation, ref_ext, cwe) VALUES
 ('CVE-2023-1234', 'Vulnérabilité XSS dans l''application web.', '2023-10-01', 'Moyen', 5.3, 
 'En cours d''investigation', 'https://nvd.nist.gov/vuln/detail/CVE-2023-1234', '["CWE-79"]'),
 ('CVE-2023-2345', 'Erreur de validation menant à une injection SQL.', '2023-11-15', 'Élevé', 9.1, 
@@ -53,7 +53,7 @@ INSERT INTO cve (id, description, date_publi, niveau_de_severite, cvss, statut_m
 -- Insertions pour la table CAPEC
 INSERT INTO capec (id, description, nom, competence_attaque, ressource, cwe, cve) VALUES
 ('CAPEC-55', 'Bypass d''authentification en contournant le mécanisme de session.', 
-'Bypass d''authentification', 'Intermédiaire', 'Moyen', '["CWE-79"]', '["CVE-2023-1234"]')
+'Bypass d''authentification', 'Intermédiaire', 'Moyen', '["CWE-79"]', '["CVE-2023-1234"]'),
 ('CAPEC-66', 'Injection SQL pour exfiltrer la base de données.', 
 'SQL Injection', 'Avancé', 'Élevé', '["CWE-89"]', '["CVE-2023-2345"]'),
 ('CAPEC-77', 'Exploitation de XSS pour voler des cookies de session.',
