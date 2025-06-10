@@ -1,3 +1,7 @@
+SELECT * FROM CWE;
+SELECT * FROM CVE;
+SELECT * FROM CAPEC;
+
 /*1) Afficher, pour chaque CWE, la liste des plateformes applicables*/
 SELECT
   cwe.id                                   AS cwe_id,
