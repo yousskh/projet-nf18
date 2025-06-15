@@ -1,3 +1,6 @@
+DROP TABLE IF EXISTS CWE, CVE, CAPEC CASCADE;
+DROP TYPE IF EXISTS niv_enum, competence_enum, status_enum CASCADE;
+
 /* ENUMS */
 CREATE TYPE niv_enum        AS ENUM ('Faible','Moyen','Élevé');
 CREATE TYPE competence_enum AS ENUM ('Débutant','Intermédiaire','Avancé');

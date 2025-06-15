@@ -75,11 +75,11 @@ def CVE_score_plusieurs_CWE():
             cve.id,
             cve.description,
             cve.cvss,
-            json_array_length(cve.id_cwe) AS nombre_cwe
+            json_array_length(cve.cwe) AS nombre_cwe
         FROM 
             cve
         WHERE 
-            json_array_length(cve.id_cwe) > 1
+            json_array_length(cve.cwe) > 1
         ORDER BY 
             nombre_cwe DESC, cvss DESC
         LIMIT 10;
@@ -94,7 +94,7 @@ def CVE_score_plusieurs_CWE():
             cwe_sql = """
             WITH cwe_ids AS (
                 SELECT 
-                    json_array_elements_text(id_cwe) AS id_cwe
+                    json_array_elements_text(cwe) AS id_cwe
                 FROM 
                     cve
                 WHERE 
