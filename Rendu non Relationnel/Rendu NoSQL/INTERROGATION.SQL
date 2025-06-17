@@ -4,10 +4,10 @@ SELECT * FROM CAPEC;
 
 /*1) Afficher, pour chaque CWE, la liste des plateformes applicables*/
 SELECT
-  cwe.id                                   AS cwe_id,
-  plateforme_elem ->> 'id_plateforme'      AS id_plateforme,
-  plateforme_elem ->> 'description'        AS description_plateforme,
-  plateforme_elem ->> 'language_prog'      AS language_prog
+  cwe.id                               AS cwe_id,
+  plateformes ->> 'id'                 AS id_plateforme,
+  plateformes ->> 'description'        AS description_plateforme,
+  plateformes ->> 'language_prog'      AS language_prog
 FROM cwe
 -- Déplier le tableau JSON "plateformes" pour chaque cwe
 CROSS JOIN LATERAL

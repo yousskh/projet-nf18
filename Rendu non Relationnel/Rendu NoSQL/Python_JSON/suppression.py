@@ -42,7 +42,7 @@ def choisir_entite_pour_suppression(cur, table_name, field_name="ID"):
     AfficherTable(cur, table_name.upper())
 
     while True:
-        entity_id = input(f"\n🗑️ {field_name} du {table_name.upper()} à supprimer (ou 'annuler') : ").strip()
+        entity_id = input(f"\n {field_name} du {table_name.upper()} à supprimer (ou 'annuler') : ").strip()
 
         if entity_id.lower() == 'annuler':
             return None

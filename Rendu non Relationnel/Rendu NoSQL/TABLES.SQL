@@ -1,4 +1,4 @@
-DROP TABLE IF EXISTS CWE, CVE, CAPEC CASCADE;
+DROP TABLE IF EXISTS cwe, cve, capec CASCADE;
 DROP TYPE IF EXISTS niv_enum, competence_enum, status_enum CASCADE;
 
 /* ENUMS */
@@ -10,16 +10,16 @@ CREATE TYPE status_enum     AS ENUM ('Non disponible',
                                      'Correctif publié');
                                      
 -- 1) Table CWE avec imbrication des plateformes applicables (relation *–*)
-CREATE TABLE CWE (
+CREATE TABLE cwe (
     id          VARCHAR(100) PRIMARY KEY,
     description TEXT,
     nom         VARCHAR(100) NOT NULL,
     relations   JSON NOT NULL,    /* tableau JSON d’objets { "id_cwe2": "...", "rel_entre_cwe": "..." } */
-    plateformes JSON NOT NULL     /* tableau JSON d’objets { "id_plateforme": "...", "description": "...", "language_prog": "..." } */
+    plateformes  JSON NOT NULL     /* tableau JSON d’objets { "id_plateforme": "...", "description": "...", "language_prog": "..." } */
 );
 
 -- 2) Table CVE (inchangée concernant la relation avec CWE, toujours JSON pour id_cwe)
-CREATE TABLE CVE (
+CREATE TABLE cve (
     id                 VARCHAR(100) PRIMARY KEY,
     description        TEXT,
     date_publi         DATE        NOT NULL,
@@ -31,7 +31,7 @@ CREATE TABLE CVE (
 );
 
 -- 3) Table CAPEC (pas de changement ici)
-CREATE TABLE CAPEC (
+CREATE TABLE capec (
     id                 VARCHAR(100)      PRIMARY KEY,
     description        TEXT,
     nom                VARCHAR(100)      NOT NULL,

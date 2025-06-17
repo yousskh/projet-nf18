@@ -36,14 +36,14 @@ def CWE_plateformes_vulnerables():
         sql = """
         WITH plateforme_data AS (
             SELECT 
-                plateforme->>'id_plateforme' AS id_plateforme,
-                plateforme->>'language_prog' AS language_prog,
+                plateformes ->>'id' AS id_plateforme,
+                plateformes ->>'language_prog' AS language_prog,
                 COUNT(DISTINCT cwe.id) AS nombre_cwe
             FROM 
                 cwe,
-                json_array_elements(plateformes) AS plateforme
+                json_array_elements(plateformes) AS plateformes
             GROUP BY 
-                plateforme->>'id_plateforme', plateforme->>'language_prog'
+                plateformes->>'id', plateformes->>'language_prog'
         )
         SELECT 
             id_plateforme,
